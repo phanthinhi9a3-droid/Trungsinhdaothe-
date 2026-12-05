@@ -3568,11 +3568,13 @@ function render(){
 let confirmNew=false;
 function titleHTML(){
   const sv=getSave(); const has=!!(sv&&sv.phase&&sv.phase!=='title');
-  const needLogin=useFB()&&!fbUser&&!guest;
+  const info=has?`<p class="num" style="color:var(--text);font-size:14px">Kiếp thứ ${sv.lifeNo} · Thọ mệnh ${sv.lifespan} · Điểm ${sv.points}${sv.savedAt?`<br><span style="color:var(--muted);font-size:12px">Lưu lúc ${fmtTime(sv.savedAt)}</span>`:''}</p>`:'';
   return `<div class="title gut"><div class="seal">重生</div><h1>Trùng Sinh Đảo Thế</h1>
   <p>Một nghìn kiếp. Một nghìn thân phận. Một con đường trở về.</p>
-  ${needLogin?`<div class="row"><button class="btn" data-a="glogin">${fbReady?'Đăng nhập bằng Google':'Đang tải…'}</button></div><div class="row"><button class="btn ghost sm" data-a="guest">Chơi không đăng nhập (chỉ lưu trên máy này)</button></div><p style="font-size:13px;color:var(--gold)">Đăng nhập Google để lưu tiến trình, đổi máy vẫn chơi tiếp được.</p>`
-  :`<div class="row">${has?'<button class="btn" data-a="cont">Chơi tiếp</button>':''}<button class="btn${has?' ghost':''}" data-a="new">${has?(confirmNew?'Bấm lần nữa: xóa tiến trình cũ':'Chơi mới'):'Bắt đầu'}</button></div>`}
+  ${info}
+  ${useFB()&&!fbUser&&!guest?`<div class="row"><button class="btn" data-a="glogin">${fbReady?'Đăng nhập bằng Google':'Đang tải…'}</button></div><div class="row"><button class="btn ghost sm" data-a="guest">Chơi không đăng nhập (chỉ lưu trên máy này)</button></div>`:`<div class="row">${has?'<button class="btn" data-a="cont">Chơi tiếp</button>':''}`}${useFB()&&!fbUser&&!guest?'':`<button class="btn${has?' ghost':''}" data-a="new">${has?(confirmNew?'Bấm lần nữa: xóa tiến trình cũ':'Chơi mới'):'Bắt đầu'}</button></div>`}
+  ${useFB()?(fbUser?`<p style="font-size:13px">Đã đăng nhập: <b>${(fbUser.displayName||fbUser.email||'').replace(/[<>&"]/g,'')}</b> · tiến trình lưu theo tài khoản Google <button class="btn ghost sm" data-a="glogout">Đăng xuất</button></p>`:'<p style="font-size:13px;color:var(--gold)">Đăng nhập Google để lưu tiến trình, đổi máy vẫn chơi tiếp được.</p>'):''}
+  <div class="row"><button class="btn ghost sm" data-a="savesheet">Nhập mã lưu game</button><button class="btn ghost sm" data-a="settings">⚙ Cài đặt</button><button class="btn ghost sm" data-a="log">${hasNews()?'🔔 ':''}Có gì mới</button></div>
   </div>`;
 }
 function playHTML(){
@@ -3749,8 +3751,9 @@ document.addEventListener('keydown',e=>{
 
 /* ---- thông báo cập nhật ----
    Mỗi lần sửa game: thêm một mục MỚI Ở TRÊN CÙNG của CHANGELOG và đổi VERSION cho khớp. */
-const VERSION='v14';
+const VERSION='v15';
 const CHANGELOG=[
+ {v:'v15',d:'05/12/2026',items:['Trả lại thông tin tiến trình, tài khoản và các nút ở màn hình đầu. Chỉ bỏ dòng ghi “bản thử nghiệm” ở cuối.']},
  {v:'v14',d:'05/12/2026',items:['Màn hình đầu gọn hơn: chỉ còn nút chơi và đăng nhập Google.','Lưu game / nhập mã, tài khoản, nhạc và “Có gì mới” đều nằm trong ⚙ Cài đặt khi đang chơi.','Có bản cập nhật mới thì nút ⚙ hiện chấm đỏ, không còn tự bật bảng thông báo.']},
  {v:'v13',d:'05/12/2026',items:['Thêm mục ⚙ Cài đặt: bật/tắt nhạc, chỉnh âm lượng, chuyển bài, đổi cỡ chữ (nhỏ/vừa/lớn).','Thêm mục “Có gì mới” để xem các lần cập nhật. Có bản mới thì game tự báo một lần.']},
  {v:'v12',d:'05/12/2026',items:['Thêm bài nhạc thứ 2. Nhạc nền giờ phát lần lượt từng bài rồi quay lại từ đầu.']},
