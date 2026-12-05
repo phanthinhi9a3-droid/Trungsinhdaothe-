@@ -3361,6 +3361,41 @@ async function initCloud(){
     if(S&&S.phase==='title') render();
   }catch(e){cloud=null;cloudOK=false;}
 }
+/* ---- Đăng nhập Google (Firebase) — chỉ chạy trên bản web riêng ---- */
+const FB_CONFIG=null; /* DÁN firebaseConfig VÀO ĐÂY */
+let fbAuth=null, fbUser=null, fbReady=false, guest=false;
+const loadJS=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e);});
+const useFB=()=>!!FB_CONFIG&&!window.claude;
+async function initFirebase(){
+  if(!useFB()) return;
+  const B='https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
+  try{
+    await loadJS(B+'firebase-app-compat.js');
+    await Promise.all([loadJS(B+'firebase-auth-compat.js'),loadJS(B+'firebase-firestore-compat.js')]);
+    firebase.initializeApp(FB_CONFIG); fbAuth=firebase.auth();
+    fbAuth.getRedirectResult().catch(()=>{});
+    fbAuth.onAuthStateChanged(async u=>{
+      fbUser=u; fbReady=true;
+      if(!u){cloud=null;cloudOK=false;window.__cloudSave=null;}
+      else{
+        const ref=firebase.firestore().collection('saves').doc(u.uid);
+        cloud={set:o=>ref.set(o)};
+        try{const snap=await ref.get(); cloudOK=true; const loc=load();
+          if(snap.exists){const d=snap.data(); if(d.state&&(!loc||(d.t||0)>(loc.savedAt||0))){try{localStorage.setItem(KEY,d.state)}catch(e){} window.__cloudSave=JSON.parse(d.state);}}
+          else if(loc) cloud.set({state:JSON.stringify(loc),t:loc.savedAt||Date.now(),life:loc.lifeNo});
+        }catch(e){cloudOK=false;}
+      }
+      if(S&&S.phase==='title') render();
+    });
+  }catch(e){fbReady=true; if(S&&S.phase==='title') render();}
+}
+async function gLogin(){
+  if(!fbAuth) return toast('Đang tải, thử lại sau vài giây.');
+  const pv=new firebase.auth.GoogleAuthProvider();
+  try{await fbAuth.signInWithPopup(pv);}
+  catch(e){ if(/popup|operation-not-supported/.test(e.code||'')) fbAuth.signInWithRedirect(pv);
+    else toast('Không đăng nhập được. Nếu đang mở trong Zalo/Messenger, hãy mở bằng Chrome hoặc Safari.'); }
+}
 const getSave=()=>{const a=load(),b=window.__cloudSave; if(!a) return b||null; if(!b) return a; return (b.savedAt||0)>(a.savedAt||0)?b:a;};
 function encodeSave(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))));}
 function decodeSave(t){const o=JSON.parse(decodeURIComponent(escape(atob(t.trim()))));if(!o||typeof o.lifeNo!=='number'||!o.stats)throw 0;return o;}
@@ -3513,7 +3548,8 @@ function titleHTML(){
   return `<div class="title gut"><div class="seal">重生</div><h1>Trùng Sinh Đảo Thế</h1>
   <p>Một nghìn kiếp. Một nghìn thân phận. Một con đường trở về.</p>
   ${info}
-  <div class="row">${has?'<button class="btn" data-a="cont">Chơi tiếp</button>':''}<button class="btn${has?' ghost':''}" data-a="new">${has?(confirmNew?'Bấm lần nữa: xóa tiến trình cũ':'Chơi mới'):'Bắt đầu'}</button></div>
+  ${useFB()&&!fbUser&&!guest?`<div class="row"><button class="btn" data-a="glogin">${fbReady?'Đăng nhập bằng Google':'Đang tải…'}</button></div><div class="row"><button class="btn ghost sm" data-a="guest">Chơi không đăng nhập (chỉ lưu trên máy này)</button></div>`:`<div class="row">${has?'<button class="btn" data-a="cont">Chơi tiếp</button>':''}`}${useFB()&&!fbUser&&!guest?'':`<button class="btn${has?' ghost':''}" data-a="new">${has?(confirmNew?'Bấm lần nữa: xóa tiến trình cũ':'Chơi mới'):'Bắt đầu'}</button></div>`}
+  ${useFB()?(fbUser?`<p style="font-size:13px">Đã đăng nhập: <b>${(fbUser.displayName||fbUser.email||'').replace(/[<>&"]/g,'')}</b> · tiến trình lưu theo tài khoản Google <button class="btn ghost sm" data-a="glogout">Đăng xuất</button></p>`:'<p style="font-size:13px;color:var(--gold)">Đăng nhập Google để lưu tiến trình, đổi máy vẫn chơi tiếp được.</p>'):''}
   <div class="row"><button class="btn ghost sm" data-a="savesheet">Nhập mã lưu game</button></div>
   <p class="label">100 kiếp · bản thử nghiệm</p></div>`;
 }
@@ -3612,7 +3648,7 @@ function openSheet(kind){
   else if(kind==='save'){ title='Lưu game';
     const inGame=S.phase!=='title';
     body=`${inGame?`<p style="margin:0 0 8px">Game tự lưu sau mỗi câu, mỗi lựa chọn. Thoát ra lúc nào, lần sau bấm <b>Chơi tiếp</b> là về đúng chỗ.</p>
-    <div class="sys"><span class="tag">Trạng thái</span>${cloud&&cloudOK?'Đã lưu vào tài khoản Claude của bạn: mở trên máy khác vẫn chơi tiếp được.':'Đang lưu trên trình duyệt này. Muốn chuyển sang máy khác thì dùng mã lưu bên dưới.'}${S.savedAt?`<br>Lần lưu gần nhất: ${fmtTime(S.savedAt)}`:''}</div>
+    <div class="sys"><span class="tag">Trạng thái</span>${cloud&&cloudOK?(useFB()?'Đã lưu vào tài khoản Google của bạn: mở trên máy khác, đăng nhập lại là chơi tiếp.':'Đã lưu vào tài khoản Claude của bạn: mở trên máy khác vẫn chơi tiếp được.'):'Đang lưu trên trình duyệt này. Muốn chuyển sang máy khác thì dùng mã lưu bên dưới.'}${S.savedAt?`<br>Lần lưu gần nhất: ${fmtTime(S.savedAt)}`:''}</div>
     <h4 style="margin:14px 0 6px;font-family:var(--f-display);font-size:19px">Mã lưu game</h4>
     <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">Sao chép mã này cất đi (dán vào ghi chú, Zalo…). Mất tiến trình hoặc đổi máy thì dán lại để chơi tiếp.</p>
     <textarea id="savecode" readonly rows="3" style="width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px;font-size:11px;word-break:break-all">${encodeSave(S)}</textarea>
@@ -3650,6 +3686,9 @@ document.addEventListener('click',e=>{
       confirmNew=false; S=fresh(); S.phase='sys'; render(); save(); break; }
     case 'cont': S=getSave()||fresh(); if(S.li==null) S.li=0; if(S.phase==='title') S.phase='sys'; render(); break;
     case 'savesheet': openSheet('save'); break;
+    case 'glogin': gLogin(); break;
+    case 'glogout': if(fbAuth) fbAuth.signOut(); break;
+    case 'guest': guest=true; render(); break;
     case 'copycode': { const ta=$('savecode'); const ok=()=>toast('Đã sao chép mã lưu.');
       try{navigator.clipboard.writeText(ta.value).then(ok,()=>{ta.select();toast('Mã đã được chọn, giữ để sao chép.')})}catch(e){ta.select();toast('Mã đã được chọn, giữ để sao chép.')} break; }
     case 'loadcode': { try{ const o=decodeSave($('loadcode').value); S=o; if(S.li==null) S.li=0; if(S.phase==='title') S.phase='sys'; closeSheet(); confirmNew=false; render(); save(); toast('Đã nạp tiến trình.'); }
@@ -3668,7 +3707,7 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---- boot ---- */
-function start(data){ S=(data&&data.S)||fresh(); if(S.phase!=='title'&&!(data&&data.S)) S.phase='title'; render(); initCloud(); }
+function start(data){ S=(data&&data.S)||fresh(); if(S.phase!=='title'&&!(data&&data.S)) S.phase='title'; render(); initCloud(); initFirebase(); }
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 </script>
