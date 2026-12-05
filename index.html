@@ -3362,7 +3362,7 @@ async function initCloud(){
   }catch(e){cloud=null;cloudOK=false;}
 }
 /* ---- Đăng nhập Google (Firebase) — chỉ chạy trên bản web riêng ---- */
-const FB_CONFIG=null; /* DÁN firebaseConfig VÀO ĐÂY */
+const FB_CONFIG={apiKey:"AIzaSyAcJuvEovIsE6I9MaBR8Hiv3oy_latmiZ8",authDomain:"trungsinhdaothe.firebaseapp.com",projectId:"trungsinhdaothe",storageBucket:"trungsinhdaothe.firebasestorage.app",messagingSenderId:"1036236338771",appId:"1:1036236338771:web:df12ee492a08278cdfb8a6"};
 let fbAuth=null, fbUser=null, fbReady=false, guest=false;
 const loadJS=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e);});
 const useFB=()=>!!FB_CONFIG&&!window.claude;
