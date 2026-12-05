@@ -3319,8 +3319,8 @@ const LIVES=(()=>{const H={};HL.forEach(l=>H[l.id]=l);
   const PAT=['Đinh','Bính','Đinh','Ất','Đinh','Bính','Đinh','Giáp','Bính','Đinh'];
   out.forEach((L,i)=>{L.diff=i<3?'Đinh':PAT[i%PAT.length];});
   return out;})();
-const DIFF_F={'Đinh':.55,'Bính':.7,'Ất':.82,'Giáp':.95};
-const DIFF_BASE={'Đinh':10,'Bính':6,'Ất':3,'Giáp':0};
+const DIFF_F={'Đinh':.45,'Bính':.7,'Ất':.82,'Giáp':.95};
+const DIFF_BASE={'Đinh':15,'Bính':6,'Ất':3,'Giáp':0};
 
 /* ================= TRẠNG THÁI ================= */
 const KEY='tsdt-v3';
@@ -3412,11 +3412,27 @@ function startLife(){
   S.pot=L.pot; S.flags={}; S.lifePts=0; S.node=L.start; S.li=0; S.result=null; S.phase='play';
   render(); save();
 }
-const getReq=c=>{const r=typeof c.req==='function'?c.req(S):(c.req||{});const f=DIFF_F[life().diff]||.8,o={};
+const rawReq=c=>{const r=typeof c.req==='function'?c.req(S):(c.req||{});const f=DIFF_F[life().diff]||.8,o={};
   for(const [k,v] of Object.entries(r)) o[k]=Math.max(10,Math.round(v*f/5)*5); return o;};
 const meets=req=>Object.entries(req).every(([k,v])=>S.stats[k]>=v);
 const visible=sc=>sc.choices.filter(c=>!c.if||c.if(S));
-const sceneLines=sc=>typeof sc.lines==='function'?sc.lines(S):sc.lines;
+/* Đường sống: mỗi câu hỏi luôn có ít nhất một lựa chọn đúng. Nếu mọi lựa chọn "tốt" đều đòi chỉ số
+   mà ký chủ chưa đủ, lựa chọn thiếu ít nhất được bỏ yêu cầu để không bị kẹt chết oan. */
+function rescue(sc){
+  let best=null,bestGap=1e9;
+  for(const c of visible(sc)){
+    let nx=c.next; if(typeof nx==='function'){try{nx=nx(S)}catch(e){nx=null}}
+    if(!nx||nx==='END:lose'||nx==='END:death') continue;
+    const dm=c.eff&&c.eff.hp; if(dm<0&&life().diff==='Giáp'&&S.stats.hp+dm<=0&&!S.inv.htp) continue;
+    const rq=rawReq(c), ks=Object.keys(rq);
+    if(!ks.length||meets(rq)) return null;
+    const gap=ks.reduce((a,k)=>a+Math.max(0,rq[k]-S.stats[k]),0);
+    if(gap<bestGap){bestGap=gap;best=c;}
+  }
+  return best;
+}
+const getReq=c=>{const sc=life().scenes[S.node]; return sc&&rescue(sc)===c?{}:rawReq(c);};
+const sceneLines=sc=>{const l=typeof sc.lines==='function'?sc.lines(S):sc.lines; return l.map(x=>typeof x==='string'?x.replace(/Độ khó: [^.<]+\./,'Độ khó: '+life().diff+'.'):x);};
 const seq=()=>S.result?S.result.lines:sceneLines(life().scenes[S.node]);
 function applyEff(e){
   const d=[]; if(!e) return d;
