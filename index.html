@@ -3552,7 +3552,7 @@ function boxHTML(l,idx,n){
 function reqChips(req){return Object.entries(req).map(([k,v])=>`<span class="chip ${S.stats[k]>=v?'ok':'no'}">${STATS[k]} ≥ ${v}</span>`).join('')}
 function statHTML(k){const v=S.stats[k];return `<div class="stat ${k}" id="st-${k}"><span class="k">${STATS[k]}</span><span class="v num">${v}</span><div class="bar"><i style="width:${v}%"></i></div></div>`}
 function hud(sub){return `<header class="hud gut"><div class="life">${sub}</div>
-  <div class="pill ls">Thọ mệnh <b class="num">${S.lifespan}</b></div><div class="pill pt">Điểm <b class="num">${S.points}</b></div><button class="btn ghost sm" data-a="savesheet">Lưu</button></header>`}
+  <div class="pill ls">Thọ mệnh <b class="num">${S.lifespan}</b></div><div class="pill pt">Điểm <b class="num">${S.points}</b></div><button class="btn ghost sm" data-a="music" aria-label="Bật tắt nhạc">${musicOn?'🔊':'🔇'}</button><button class="btn ghost sm" data-a="savesheet">Lưu</button></header>`}
 
 function render(){
   const app=$('app');
@@ -3568,7 +3568,7 @@ function titleHTML(){
   ${useFB()&&!fbUser&&!guest?`<div class="row"><button class="btn" data-a="glogin">${fbReady?'Đăng nhập bằng Google':'Đang tải…'}</button></div><div class="row"><button class="btn ghost sm" data-a="guest">Chơi không đăng nhập (chỉ lưu trên máy này)</button></div>`:`<div class="row">${has?'<button class="btn" data-a="cont">Chơi tiếp</button>':''}`}${useFB()&&!fbUser&&!guest?'':`<button class="btn${has?' ghost':''}" data-a="new">${has?(confirmNew?'Bấm lần nữa: xóa tiến trình cũ':'Chơi mới'):'Bắt đầu'}</button></div>`}
   ${useFB()?(fbUser?`<p style="font-size:13px">Đã đăng nhập: <b>${(fbUser.displayName||fbUser.email||'').replace(/[<>&"]/g,'')}</b> · tiến trình lưu theo tài khoản Google <button class="btn ghost sm" data-a="glogout">Đăng xuất</button></p>`:'<p style="font-size:13px;color:var(--gold)">Đăng nhập Google để lưu tiến trình, đổi máy vẫn chơi tiếp được.</p>'):''}
   <div class="row"><button class="btn ghost sm" data-a="savesheet">Nhập mã lưu game</button></div>
-  <p class="label">100 kiếp · bản thử nghiệm · v10</p></div>`;
+  <p class="label">100 kiếp · bản thử nghiệm · v11</p></div>`;
 }
 function playHTML(){
   const L=life(), sc=L.scenes[S.node]; const lines=seq(), n=lines.length, done=S.li>=n;
@@ -3702,6 +3702,7 @@ document.addEventListener('click',e=>{
     case 'new': { const sv=getSave(); if(sv&&sv.phase&&sv.phase!=='title'&&!confirmNew){confirmNew=true;render();break;}
       confirmNew=false; S=fresh(); S.phase='sys'; render(); save(); break; }
     case 'cont': S=getSave()||fresh(); if(S.li==null) S.li=0; if(S.phase==='title') S.phase='sys'; render(); break;
+    case 'music': toggleMusic(); break;
     case 'savesheet': openSheet('save'); break;
     case 'glogin': gLogin(); break;
     case 'glogout': if(fbAuth) fbAuth.signOut(); break;
@@ -3722,6 +3723,19 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!$('sheet').hidden) return closeSheet();
   if(S&&S.phase==='play'&&$('sheet').hidden&&(e.key===' '||e.key==='Enter')&&document.querySelector('.stage[data-a="adv"]')){e.preventDefault();advance();}
 });
+
+/* ---- nhạc nền ---- */
+let musicOn=true; try{musicOn=localStorage.getItem('tsdt_music')!=='off'}catch(e){}
+const BGM=new Audio('music.mp3'); BGM.loop=true; BGM.volume=.45; BGM.preload='auto';
+function ensureBGM(){ if(musicOn&&BGM.paused) BGM.play().catch(()=>{}); }
+function paintMusicBtn(){ document.querySelectorAll('[data-a="music"]').forEach(b=>{b.textContent=musicOn?'🔊':'🔇'}); }
+function toggleMusic(){
+  musicOn=!musicOn; try{localStorage.setItem('tsdt_music',musicOn?'on':'off')}catch(e){}
+  if(musicOn) BGM.play().catch(()=>{}); else BGM.pause();
+  paintMusicBtn();
+}
+['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,ensureBGM,{passive:true}));
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) BGM.pause(); else ensureBGM(); });
 
 /* ---- boot ---- */
 function start(data){ S=(data&&data.S)||fresh(); if(S.phase!=='title'&&!(data&&data.S)) S.phase='title'; render(); initCloud(); initFirebase(); }
