@@ -3568,7 +3568,7 @@ function titleHTML(){
   ${useFB()&&!fbUser&&!guest?`<div class="row"><button class="btn" data-a="glogin">${fbReady?'Đăng nhập bằng Google':'Đang tải…'}</button></div><div class="row"><button class="btn ghost sm" data-a="guest">Chơi không đăng nhập (chỉ lưu trên máy này)</button></div>`:`<div class="row">${has?'<button class="btn" data-a="cont">Chơi tiếp</button>':''}`}${useFB()&&!fbUser&&!guest?'':`<button class="btn${has?' ghost':''}" data-a="new">${has?(confirmNew?'Bấm lần nữa: xóa tiến trình cũ':'Chơi mới'):'Bắt đầu'}</button></div>`}
   ${useFB()?(fbUser?`<p style="font-size:13px">Đã đăng nhập: <b>${(fbUser.displayName||fbUser.email||'').replace(/[<>&"]/g,'')}</b> · tiến trình lưu theo tài khoản Google <button class="btn ghost sm" data-a="glogout">Đăng xuất</button></p>`:'<p style="font-size:13px;color:var(--gold)">Đăng nhập Google để lưu tiến trình, đổi máy vẫn chơi tiếp được.</p>'):''}
   <div class="row"><button class="btn ghost sm" data-a="savesheet">Nhập mã lưu game</button></div>
-  <p class="label">100 kiếp · bản thử nghiệm · v11</p></div>`;
+  <p class="label">100 kiếp · bản thử nghiệm · v12</p></div>`;
 }
 function playHTML(){
   const L=life(), sc=L.scenes[S.node]; const lines=seq(), n=lines.length, done=S.li>=n;
@@ -3726,7 +3726,13 @@ document.addEventListener('keydown',e=>{
 
 /* ---- nhạc nền ---- */
 let musicOn=true; try{musicOn=localStorage.getItem('tsdt_music')!=='off'}catch(e){}
-const BGM=new Audio('music.mp3'); BGM.loop=true; BGM.volume=.45; BGM.preload='auto';
+const TRACKS=['music.mp3','music2.mp3']; /* thêm bài mới: bỏ file vào kho rồi thêm tên vào danh sách này */
+let trackNo=0;
+const BGM=new Audio(TRACKS[0]); BGM.volume=.45; BGM.preload='auto';
+BGM.addEventListener('ended',()=>{ trackNo=(trackNo+1)%TRACKS.length; BGM.src=TRACKS[trackNo]; if(musicOn) BGM.play().catch(()=>{}); });
+let bgmErr=0;
+BGM.addEventListener('playing',()=>{bgmErr=0});
+BGM.addEventListener('error',()=>{ if(++bgmErr<=TRACKS.length&&TRACKS.length>1){ trackNo=(trackNo+1)%TRACKS.length; BGM.src=TRACKS[trackNo]; if(musicOn) BGM.play().catch(()=>{}); } });
 function ensureBGM(){ if(musicOn&&BGM.paused) BGM.play().catch(()=>{}); }
 function paintMusicBtn(){ document.querySelectorAll('[data-a="music"]').forEach(b=>{b.textContent=musicOn?'🔊':'🔇'}); }
 function toggleMusic(){
