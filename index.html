@@ -70,8 +70,9 @@ header.hud{display:flex;align-items:center;gap:12px;padding-block:10px;border-bo
 .portrait{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:66%;aspect-ratio:200/280;max-width:100%;pointer-events:none;animation:pin .4s both}
 .portrait svg{width:100%;height:100%;display:block}
 @keyframes pin{from{opacity:0;transform:translate(-50%,12px)}to{opacity:1;transform:translateX(-50%)}}
-.box{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(17,18,34,.9);border:1px solid var(--line);border-radius:8px;padding:10px 12px 22px;min-height:92px;backdrop-filter:blur(3px);animation:fade .3s both}
+.box{position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);background:rgba(17,18,34,.9);border:1px solid var(--line);border-radius:8px;padding:10px 12px 22px;min-height:92px;backdrop-filter:blur(3px);animation:fadec .3s both}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes fadec{from{opacity:0;transform:translateY(calc(-50% + 4px))}to{opacity:1;transform:translateY(-50%)}}
 .box .who{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--jade);margin-bottom:2px}
 .box.me .who{color:var(--gold)}
 .box .txt{font-size:15.5px;line-height:1.55}
@@ -92,7 +93,7 @@ header.hud{display:flex;align-items:center;gap:12px;padding-block:10px;border-bo
 .verdict.ok{background:rgba(134,205,181,.2);color:var(--jade)}
 .verdict.no{background:rgba(232,115,125,.2);color:var(--blood)}
 .stage .verdict{position:absolute;top:40px;left:10px}
-.panel{position:absolute;left:8px;right:8px;bottom:8px;max-height:calc(100% - 48px);overflow-y:auto;background:rgba(17,18,34,.94);border:1px solid var(--line);border-radius:8px;padding:10px;animation:fade .3s both}
+.panel{position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);max-height:calc(100% - 88px);overflow-y:auto;background:rgba(17,18,34,.94);border:1px solid var(--line);border-radius:8px;padding:10px;animation:fadec .3s both}
 .choices{display:flex;flex-direction:column;gap:8px}
 .choice{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;line-height:1.4;transition:border-color .15s,transform .15s}
 .choice:hover{border-color:var(--gold);transform:translateX(2px)}
@@ -264,7 +265,7 @@ function eggSVG(m='normal'){
 /* ================= DỮ LIỆU ================= */
 const STATS={hp:'Sức khỏe',tai:'Tài lực',the:'Thể lực',suc:'Sức mạnh',tri:'Trí tuệ',nang:'Năng lực',mi:'Mị lực',danh:'Danh vọng'};
 const LEFT=['hp','tai','the','suc'], RIGHT=['tri','nang','mi','danh'];
-const START_LIFESPAN=1000, FAIL_COST=50, START_POINTS=120, WIN_BONUS=150, KEEP_CAP=20;
+const START_LIFESPAN=1000, FAIL_COST=20, START_POINTS=120, WIN_BONUS=150, KEEP_CAP=20;
 
 const SHOP=[
   {id:'hxd',name:'Hồi Xuân Đan',price:60,desc:'Sức khỏe +30. Dùng trong kiếp.',use:{hp:30}},
@@ -296,7 +297,7 @@ const L1={
       'Kiếp trước, Tĩnh vương bị Thái tử vu tội mưu phản, chết ở Huyền Vũ môn.',
       'Tô gia bị tru di. Nàng uống rượu độc theo chàng.',
       'WISH|Ta chỉ mong chàng ngồi lên ngai vàng, và Tô gia được bình an.',
-      'SYS|Nhiệm vụ: giúp Tĩnh vương đăng cơ. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: giúp Tĩnh vương đăng cơ. Thất bại: −20 thọ mệnh.',
       'DD|Đăng cơ là gì vậy? Là… đăng ký cơm hả?'],
       choices:[{t:'Bắt đầu',next:'s1'}]},
     s1:{title:'Người chồng xa lạ',bg:'bridal',lines:[
@@ -430,7 +431,7 @@ const L2={
       'Ngươi là Lục Tiểu Thảo, tạp dịch Thanh Vân Tông.',
       'Liễu Như Yên vì ghen ghét mà đẩy nàng xuống đây.',
       'WISH|Ta muốn vào nội môn, và bắt Liễu Như Yên quỳ trước mặt ta.',
-      'SYS|Nhiệm vụ: vào nội môn, khiến Liễu Như Yên nhận tội. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: vào nội môn, khiến Liễu Như Yên nhận tội. Thất bại: −20 thọ mệnh.',
       'DD.cry|Đau không ký chủ? Đản Đản thổi phù phù nè.'],
       choices:[{t:'Bắt đầu',next:'t1'}]},
     t1:{title:'Đáy vực',bg:'abyss',lines:[
@@ -540,7 +541,7 @@ HL.push({
       'Ba tháng trước, người ta vớt chị lên từ giếng cổ. Nói là trượt chân.',
       'Kiếp trước, Tiểu Vũ lén điều tra. Nàng bị đánh chết bằng trượng giữa sân.',
       'WISH|Ta muốn rửa oan cho tỷ tỷ. Kẻ hại tỷ phải đền tội.',
-      'SYS|Nhiệm vụ: lật lại án Lâm Thanh Hà, khiến hung thủ đền tội. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: lật lại án Lâm Thanh Hà, khiến hung thủ đền tội. Thất bại: −20 thọ mệnh.',
       'DD.cry|Tỷ tỷ của nguyên chủ tội nghiệp quá… Đản Đản khóc ướt vỏ rồi.'],
       choices:[{t:'Bắt đầu',next:'h3_2'}]},
     h3_2:{title:'Chiếc áo rách',bg:'manor',lines:[
@@ -672,7 +673,7 @@ HL.push({
       'Kiếp trước, nàng về nhà họ Giang. Bị Giang Uyển Nhu vu đủ đường.',
       'Cha mẹ tin người con nuôi. Một đêm mưa, xe nàng mất phanh trên cầu.',
       'WISH|Ta muốn lấy lại tên mình. Và cho cha mẹ thấy ai mới thật lòng thương họ.',
-      'SYS|Nhiệm vụ: lấy lại thân phận, khiến cha mẹ nhìn rõ sự thật. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: lấy lại thân phận, khiến cha mẹ nhìn rõ sự thật. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h4_2'}]},
     h4_2:{title:'Tiệc nhận thân',bg:'manor',lines:[
       'Biệt thự nhà họ Giang. Tiệc nhận con gái ruột.',
@@ -818,7 +819,7 @@ HL.push({
       'Kiếp trước, một đạo sĩ đến thu yêu. Tử Hiên lao ra chắn kiếm.',
       'Chàng chết trong lòng nàng. Nàng bị nhốt vào hồ lô, tan thành khói.',
       'WISH|Ta muốn chàng đỗ Trạng nguyên. Và chúng ta được sống yên ổn.',
-      'SYS|Nhiệm vụ: giúp Lý Tử Hiên đỗ Trạng nguyên, cả hai bình an. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: giúp Lý Tử Hiên đỗ Trạng nguyên, cả hai bình an. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h5_2'}]},
     h5_2:{title:'Lều tranh',bg:'village',lines:[
       'Lều tranh dột nát. Tử Hiên sốt cao, tay vẫn ôm sách.',
@@ -953,7 +954,7 @@ HL.push({
       'Rồi vị hôn phu Tam hoàng tử và em gái nàng giấu thư thông địch vào phủ.',
       'Hoắc gia ba trăm người bị xử trảm. Nàng chết trong ngục, mắt không nhắm.',
       'WISH|Ta muốn Hoắc gia sạch án oan. Và kiếp này, không gả cho kẻ phản bội.',
-      'SYS|Nhiệm vụ: cứu Hoắc gia khỏi án oan, từ hôn Tam hoàng tử. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: cứu Hoắc gia khỏi án oan, từ hôn Tam hoàng tử. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h6_2'}]},
     h6_2:{title:'Sính lễ',bg:'manor',lines:[
       'Sáng hôm sau, Tam hoàng tử <b>Tiêu Dịch Hằng</b> đến phủ.',
@@ -1080,7 +1081,7 @@ HL.push({
       'Bị vu dùng bùa yểm, nàng bị đày vào lãnh cung cùng con trai sáu tuổi.',
       'Kiếp trước, đêm đông chí, Hựu nhi uống một bát canh rồi không tỉnh lại.',
       'WISH|Ta chỉ cần Hựu nhi sống. Sống, và đứng ở nơi không ai dám hại nó.',
-      'SYS|Nhiệm vụ: bảo vệ Lục hoàng tử, đưa nó lên ngôi Thái tử. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: bảo vệ Lục hoàng tử, đưa nó lên ngôi Thái tử. Thất bại: −20 thọ mệnh.',
       'Hựu nhi|Mẫu phi… con đói.'],
       choices:[{t:'Bắt đầu',next:'h7_2'}]},
     h7_2:{title:'Bát canh đông chí',bg:'snow',lines:[
@@ -1210,7 +1211,7 @@ HL.push({
       'Kiếp trước, thợ săn <b>Lăng Phong</b> cứu nàng giữa bầy sói.',
       'Rồi chàng chết vì nàng, trong một đêm trăng đỏ.',
       'WISH|Ta nợ chàng một mạng. Trả xong, ta mới yên lòng về trời.',
-      'SYS|Nhiệm vụ: trả ân tình cho Lăng Phong, rồi trở về Thiên giới. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: trả ân tình cho Lăng Phong, rồi trở về Thiên giới. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h8_2'}]},
     h8_2:{title:'Rừng trăng',bg:'forest',lines:[
       'Ngươi vào rừng hái thuốc cho mẹ. Trời tối lúc nào không hay.',
@@ -1338,7 +1339,7 @@ HL.push({
       'Kiếp trước, công ty ép nàng đóng vai lót đường cho <b>Bạch Lộ</b>.',
       'Bạch Lộ thuê thủy quân bôi nhọ nàng. Nàng trầm cảm, rời giới trong nhục nhã.',
       'WISH|Ta muốn lấy lại danh dự. Và đứng trên sân khấu, cầm cúp Ảnh hậu.',
-      'SYS|Nhiệm vụ: rửa sạch tiếng xấu, đoạt giải Ảnh hậu. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: rửa sạch tiếng xấu, đoạt giải Ảnh hậu. Thất bại: −20 thọ mệnh.',
       'DD|Ảnh hậu là… hậu cung của ảnh hả ký chủ?'],
       choices:[{t:'Bắt đầu',next:'h9_2'}]},
     h9_2:{title:'Buổi thử vai',bg:'studio',lines:[
@@ -1468,7 +1469,7 @@ HL.push({
       'Nàng bị dồn tới <b>Đoạn Hồn nhai</b>. Không ai đến cứu.',
       'Kẻ dẫn đầu là minh chủ <b>Nhạc Thanh Phong</b>. Thiên hạ gọi hắn là Quân tử kiếm.',
       'WISH|Ta muốn giáo chúng được sống. Và muốn thiên hạ thấy mặt thật của Nhạc Thanh Phong.',
-      'SYS|Nhiệm vụ: bảo toàn Huyết Nguyệt giáo, vạch trần ngụy quân tử. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: bảo toàn Huyết Nguyệt giáo, vạch trần ngụy quân tử. Thất bại: −20 thọ mệnh.',
       'DD|Ngụy quân tử là… quân tử bị ngụy trang thành cái cây hả?'],
       choices:[{t:'Bắt đầu',next:'h10_2'}]},
     h10_2:{title:'Huyết Nguyệt điện',bg:'hall',lines:[
@@ -1599,7 +1600,7 @@ HL.push({
       'Kiếp trước, chiến tranh vẫn nổ ra. Nàng bị trói trước trận làm con tin.',
       'Hai bên đều không lùi. Nàng chết giữa hai lằn tên.',
       'WISH|Ta không muốn ai phải chết vì ta nữa. Xin đừng để hai nước đánh nhau.',
-      'SYS|Nhiệm vụ: ngăn chiến tranh giữa Đại Thịnh và Hách Liên. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: ngăn chiến tranh giữa Đại Thịnh và Hách Liên. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h11_2'}]},
     h11_2:{title:'Đêm đầu trong lều',bg:'bridal',lines:[
       'Lều da trắng, nến đỏ mang từ Trung Nguyên sang.',
@@ -1730,7 +1731,7 @@ HL.push({
       'Kiếp trước nàng nói thấy hồn Mạn ướt sũng đứng khóc. Cả trường gọi nàng là con điên.',
       'Nàng bị đưa vào viện. Hồn Mạn ở lại hồ, mãi mãi.',
       'WISH|Tớ chỉ muốn biết đêm đó Mạn gặp chuyện gì… và cho Mạn được đi yên ổn.',
-      'SYS|Nhiệm vụ: tìm ra sự thật, giúp hồn Tô Tiểu Mạn siêu thoát. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: tìm ra sự thật, giúp hồn Tô Tiểu Mạn siêu thoát. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h12_2'}]},
     h12_2:{title:'Hồ sau trường',bg:'river',lines:[
       'Chạng vạng. Mặt hồ đen như mực.',
@@ -1873,7 +1874,7 @@ HL.push({
       'Kiếp trước, xác mẹ bị quấn chiếu ném ra bãi tha ma.',
       'Còn nàng bị ép làm thiếp thứ chín cho Tào đại nhân, sáu mươi tuổi.',
       'WISH|Con chỉ mong mẹ được nằm trong quan tài tử tế… và con được tự chọn người mình gả.',
-      'SYS|Nhiệm vụ: an táng Liễu di nương đàng hoàng, tự định hôn sự. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: an táng Liễu di nương đàng hoàng, tự định hôn sự. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h13_2'}]},
     h13_2:{title:'Linh đường lạnh',bg:'manor',lines:[
       'Thi thể mẹ nằm trên tấm phản gỗ. Không nhang, không nến.',
@@ -2008,7 +2009,7 @@ HL.push({
       'Kiếp trước, nàng thấy dao găm của sát thủ <b>Dạ Ảnh</b> cạnh xác cha.',
       'Nàng đuổi giết hắn ba năm. Hắn chết. Kẻ thật sự đứng cười sau lưng nàng.',
       'WISH|Con muốn biết ai đã giết cha… và dựng lại lá cờ Phi Vân.',
-      'SYS|Nhiệm vụ: tìm kẻ chủ mưu, trùng lập Phi Vân sơn trang. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: tìm kẻ chủ mưu, trùng lập Phi Vân sơn trang. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h14_2'}]},
     h14_2:{title:'Truy sát',bg:'forest',lines:[
       'Ngươi bò ra khỏi đống tro. Tiếng vó ngựa đuổi sát sau lưng.',
@@ -2152,7 +2153,7 @@ HL.push({
       'Cả Long tộc bị phong ấn dưới Tỏa Long tháp. Chỉ mình nàng thoát.',
       'Nàng khóc bảy ngày bảy đêm, rồi tan thành bọt biển.',
       'WISH|Phụ vương, các ca ca… Ta chỉ muốn đưa mọi người trở về.',
-      'SYS|Nhiệm vụ: cứu Long tộc khỏi phong ấn. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: cứu Long tộc khỏi phong ấn. Thất bại: −20 thọ mệnh.',
       'DD|Bọt biển… là bọt xà phòng hả? Có thơm không ký chủ?'],
       choices:[{t:'Bắt đầu',next:'h15_2'}]},
     h15_2:{title:'Thiên binh giáng thế',bg:'sea',lines:[
@@ -2290,7 +2291,7 @@ HL.push({
       'Bạn thân Hứa Mạn đứng sau lưng hắn, mỉm cười.',
       'Nàng mất trắng, chết trong viện dưỡng lão. Không ai đến thăm.',
       'WISH|Tống Thị là tâm huyết của cha ta. Ta muốn lấy lại, và bắt họ trả giá.',
-      'SYS|Nhiệm vụ: đoạt lại Tống Thị, trừng trị hai kẻ phản bội. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: đoạt lại Tống Thị, trừng trị hai kẻ phản bội. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h16_2'}]},
     h16_2:{title:'Bản ủy quyền',bg:'office',lines:[
       'Cửa mở. Chu Dịch bước vào, tay cầm ly cà phê.',
@@ -2424,7 +2425,7 @@ HL.push({
       'Kiếp trước, Hoàng thái hậu trúng độc mà băng.',
       'Thang thuốc cuối do nàng sắc. Nàng và sư phụ bị xử trảm ngoài Ngọ môn.',
       'WISH|Ta không hạ độc. Xin tìm ra kẻ đó… và đừng để sư phụ chết vì ta.',
-      'SYS|Nhiệm vụ: vạch trần kẻ hạ độc, giữ mạng mình và sư phụ. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: vạch trần kẻ hạ độc, giữ mạng mình và sư phụ. Thất bại: −20 thọ mệnh.',
       'DD.fear|Xử trảm là… cắt tóc hả? Sao ký chủ run vậy?'],
       choices:[{t:'Bắt đầu',next:'h17_2'}]},
     h17_2:{title:'Bệnh của Thái hậu',bg:'palace',lines:[
@@ -2558,7 +2559,7 @@ HL.push({
       'Kiếp trước, đồ đệ duy nhất của nàng nhập ma.',
       'Hắn một kiếm xuyên tim nàng. Máu nhuộm đỏ chín ngọn núi.',
       'WISH|Ta muốn cứu nó. Nếu không cứu được… thì để ta tự tay kết thúc.',
-      'SYS|Nhiệm vụ: ngăn đồ đệ nhập ma, hoặc thanh lý môn hộ. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: ngăn đồ đệ nhập ma, hoặc thanh lý môn hộ. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h18_2'}]},
     h18_2:{title:'Đứa trẻ dưới tuyết',bg:'snow',lines:[
       'Ngoài sơn môn, một thiếu niên quỳ trong tuyết đã ba ngày.',
@@ -2719,7 +2720,7 @@ HL.push({
       'Kiếp trước, nàng cứu một tướng quân. Chàng tử trận ngay cổng trấn.',
       'Đêm ấy, giặc Bắc Nhung đốt trụi trấn nhỏ. Nàng chết trong hiệu thuốc.',
       'WISH|Ta chỉ mong trấn nhỏ bình yên. Mọi người được ăn Tết.',
-      'SYS|Nhiệm vụ: giữ trấn Lạc Nhạn khỏi binh lửa. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: giữ trấn Lạc Nhạn khỏi binh lửa. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h19_2'}]},
     h19_2:{title:'Người trong tuyết',bg:'snow',lines:[
       'Ngoài trấn, tuyết lấp nửa một bộ giáp bạc.',
@@ -2872,7 +2873,7 @@ HL.push({
       'Kiếp trước, nàng vào cung, làm hoàng hậu mười năm.',
       'Rồi một bức thư giả. Ba trăm người Ôn gia bị tru di. Nàng bị ban rượu độc.',
       'WISH|Đời này, ta không muốn ai trong nhà phải chết nữa.',
-      'SYS|Nhiệm vụ: cứu Ôn gia khỏi họa tru di. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: cứu Ôn gia khỏi họa tru di. Thất bại: −20 thọ mệnh.',
       'Xuân Đào|Tiểu thư! Kiệu đến rồi, sắp vào cung dự tuyển!'],
       choices:[{t:'Bắt đầu',next:'h20_2'}]},
     h20_2:{title:'Điện tuyển tú',bg:'palace',lines:[
@@ -3283,7 +3284,7 @@ function genLife(n){
   const dd=d=>`DD.${d==='danger'?'fear':d==='love'?'happy':d==='final'?'normal':'happy'}|`+pick(DDG[d]);
   const sc={};
   sc[k(0)]={title:'Truyền tống',bg:'void',lines:[`SYS|Thế giới mới. Độ khó: ${diff}.`,`SYS|Thân phận: ${idn.vague}.`,`SYS|Người định mệnh: ${lv.hint}.`,dd('intro'),'SYS|Bắt đầu truyền tống.'],choices:[{t:'Nhập thân',next:k(1)}]};
-  sc[k(1)]={title:'Nhập thân',bg:G.main,dd:[pick(DDG.think)],lines:[G.wake,`Ngươi là <b>${M}</b>, ${idn.who}.`,`Kiếp trước, nàng ${idn.past}.`,'WISH|'+idn.wish,`SYS|Nhiệm vụ: ${idn.task}. Thất bại: −50 thọ mệnh.`],choices:[{t:'Bắt đầu',next:k(2)}]};
+  sc[k(1)]={title:'Nhập thân',bg:G.main,dd:[pick(DDG.think)],lines:[G.wake,`Ngươi là <b>${M}</b>, ${idn.who}.`,`Kiếp trước, nàng ${idn.past}.`,'WISH|'+idn.wish,`SYS|Nhiệm vụ: ${idn.task}. Thất bại: −20 thọ mệnh.`],choices:[{t:'Bắt đầu',next:k(2)}]};
   const e1=ev[0]; sc[k(2)]={title:e1.title,bg:e1.bg,dd:[pick(DDG.think)],lines:[...e1.lines.map(sub),dd('danger')],choices:e1.ch.map(c=>mk(c,k(3)))};
   sc[k(3)]={title:G.meet.title,bg:G.meet.bg,dd:[pick(DDG.love)],lines:[...G.meet.lines.map(sub),dd('love')],
     quest:{title:sub(Q.title),desc:sub(Q.desc),reward:'+80 điểm, +1 tiềm năng',penalty:must?'Từ chối: −80 điểm, Sức khỏe −30':'Không có',must},
@@ -3315,7 +3316,12 @@ const LIVES=(()=>{const H={};HL.forEach(l=>H[l.id]=l);
   for(let pos=out.length+1;pos<=100;pos++){
     const slot=(pos-15)%7===0&&pos>=15&&later.length; out.push(slot?later.shift():genLife(g++));
   }
+  /* Độ khó xen kẽ: dễ nhiều, khó ít. 3 kiếp đầu luôn dễ. */
+  const PAT=['Đinh','Bính','Đinh','Ất','Đinh','Bính','Đinh','Giáp','Bính','Đinh'];
+  out.forEach((L,i)=>{L.diff=i<3?'Đinh':PAT[i%PAT.length];});
   return out;})();
+const DIFF_F={'Đinh':.45,'Bính':.7,'Ất':.82,'Giáp':.95};
+const DIFF_BASE={'Đinh':15,'Bính':6,'Ất':3,'Giáp':0};
 
 /* ================= TRẠNG THÁI ================= */
 const KEY='tsdt-v3';
@@ -3356,6 +3362,41 @@ async function initCloud(){
     if(S&&S.phase==='title') render();
   }catch(e){cloud=null;cloudOK=false;}
 }
+/* ---- Đăng nhập Google (Firebase) — chỉ chạy trên bản web riêng ---- */
+const FB_CONFIG={apiKey:"AIzaSyAcJuvEovIsE6I9MaBR8Hiv3oy_latmiZ8",authDomain:"trungsinhdaothe.firebaseapp.com",projectId:"trungsinhdaothe",storageBucket:"trungsinhdaothe.firebasestorage.app",messagingSenderId:"1036236338771",appId:"1:1036236338771:web:df12ee492a08278cdfb8a6"};
+let fbAuth=null, fbUser=null, fbReady=false, guest=false;
+const loadJS=u=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=u;e.onload=ok;e.onerror=no;document.head.appendChild(e);});
+const useFB=()=>!!FB_CONFIG&&!window.claude;
+async function initFirebase(){
+  if(!useFB()) return;
+  const B='https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
+  try{
+    await loadJS(B+'firebase-app-compat.js');
+    await Promise.all([loadJS(B+'firebase-auth-compat.js'),loadJS(B+'firebase-firestore-compat.js')]);
+    firebase.initializeApp(FB_CONFIG); fbAuth=firebase.auth();
+    fbAuth.getRedirectResult().catch(()=>{});
+    fbAuth.onAuthStateChanged(async u=>{
+      fbUser=u; fbReady=true;
+      if(!u){cloud=null;cloudOK=false;window.__cloudSave=null;}
+      else{
+        const ref=firebase.firestore().collection('saves').doc(u.uid);
+        cloud={set:o=>ref.set(o)};
+        try{const snap=await ref.get(); cloudOK=true; const loc=load();
+          if(snap.exists){const d=snap.data(); if(d.state&&(!loc||(d.t||0)>(loc.savedAt||0))){try{localStorage.setItem(KEY,d.state)}catch(e){} window.__cloudSave=JSON.parse(d.state);}}
+          else if(loc) cloud.set({state:JSON.stringify(loc),t:loc.savedAt||Date.now(),life:loc.lifeNo});
+        }catch(e){cloudOK=false;}
+      }
+      if(S&&S.phase==='title') render();
+    });
+  }catch(e){fbReady=true; if(S&&S.phase==='title') render();}
+}
+async function gLogin(){
+  if(!fbAuth) return toast('Đang tải, thử lại sau vài giây.');
+  const pv=new firebase.auth.GoogleAuthProvider();
+  try{await fbAuth.signInWithPopup(pv);}
+  catch(e){ if(/popup|operation-not-supported/.test(e.code||'')) fbAuth.signInWithRedirect(pv);
+    else toast('Không đăng nhập được. Nếu đang mở trong Zalo/Messenger, hãy mở bằng Chrome hoặc Safari.'); }
+}
 const getSave=()=>{const a=load(),b=window.__cloudSave; if(!a) return b||null; if(!b) return a; return (b.savedAt||0)>(a.savedAt||0)?b:a;};
 function encodeSave(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))));}
 function decodeSave(t){const o=JSON.parse(decodeURIComponent(escape(atob(t.trim()))));if(!o||typeof o.lifeNo!=='number'||!o.stats)throw 0;return o;}
@@ -3366,16 +3407,33 @@ const $=id=>document.getElementById(id);
 /* ================= LOGIC ================= */
 function startLife(){
   const L=LIVES[S.lifeNo]; S.lifeNo++;
-  S.stats={...L.base};
+  S.stats={...L.base}; const bb=DIFF_BASE[L.diff]||0; for(const k in S.stats) S.stats[k]=Math.min(100,S.stats[k]+(k==='hp'?bb*2:bb));
   const kb={}; S.keep.forEach(k=>{for(const [st,v] of Object.entries(k.bonus)) kb[st]=Math.min(KEEP_CAP,(kb[st]||0)+v)});
   for(const [st,v] of Object.entries(kb)) S.stats[st]=Math.min(100,S.stats[st]+v);
   S.pot=L.pot; S.flags={}; S.lifePts=0; S.node=L.start; S.li=0; S.result=null; S.phase='play';
   render(); save();
 }
-const getReq=c=>typeof c.req==='function'?c.req(S):(c.req||{});
+const rawReq=c=>{const r=typeof c.req==='function'?c.req(S):(c.req||{});const f=DIFF_F[life().diff]||.8,o={};
+  for(const [k,v] of Object.entries(r)) o[k]=Math.max(10,Math.round(v*f/5)*5); return o;};
 const meets=req=>Object.entries(req).every(([k,v])=>S.stats[k]>=v);
 const visible=sc=>sc.choices.filter(c=>!c.if||c.if(S));
-const sceneLines=sc=>typeof sc.lines==='function'?sc.lines(S):sc.lines;
+/* Đường sống: mỗi câu hỏi luôn có ít nhất một lựa chọn đúng. Nếu mọi lựa chọn "tốt" đều đòi chỉ số
+   mà ký chủ chưa đủ, lựa chọn thiếu ít nhất được bỏ yêu cầu để không bị kẹt chết oan. */
+function rescue(sc){
+  let best=null,bestGap=1e9;
+  for(const c of visible(sc)){
+    let nx=c.next; if(typeof nx==='function'){try{nx=nx(S)}catch(e){nx=null}}
+    if(!nx||nx==='END:lose'||nx==='END:death') continue;
+    const dm=c.eff&&c.eff.hp; if(dm<0&&life().diff==='Giáp'&&S.stats.hp+dm<=0&&!S.inv.htp) continue;
+    const rq=rawReq(c), ks=Object.keys(rq);
+    if(!ks.length||meets(rq)) return null;
+    const gap=ks.reduce((a,k)=>a+Math.max(0,rq[k]-S.stats[k]),0);
+    if(gap<bestGap){bestGap=gap;best=c;}
+  }
+  return best;
+}
+const getReq=c=>{const sc=life().scenes[S.node]; return sc&&rescue(sc)===c?{}:rawReq(c);};
+const sceneLines=sc=>{const l=typeof sc.lines==='function'?sc.lines(S):sc.lines; return l.map(x=>typeof x==='string'?x.replace(/Độ khó: [^.<]+\./,'Độ khó: '+life().diff+'.'):x);};
 const seq=()=>S.result?S.result.lines:sceneLines(life().scenes[S.node]);
 function applyEff(e){
   const d=[]; if(!e) return d;
@@ -3390,8 +3448,15 @@ function choose(i){
   const sc=life().scenes[S.node]; const c=visible(sc)[i]; if(!c) return;
   const req=getReq(c), hasReq=Object.keys(req).length>0, ok=meets(req);
   const out=ok?c:(c.fail||c);
-  const d=applyEff(out.eff); if(ok&&c.post) d.push(...applyEff(c.post));
-  let next=(!ok&&c.fail&&c.fail.next)||c.next; if(typeof next==='function') next=next(S);
+  let eff=out.eff, next0=(!ok&&c.fail&&c.fail.next)||c.next;
+  if(eff&&eff.hp<0){ /* bị phạt nhưng không chết oan; chỉ kiếp Giáp mới có thể chết */
+    const giap=life().diff==='Giáp'; let dmg=eff.hp;
+    if(!ok){ if(dmg<=-50&&next0==='END:win') next0='END:lose'; dmg=Math.max(dmg,giap?-35:-20); }
+    if(!giap) dmg=Math.min(0,Math.max(dmg,5-S.stats.hp));
+    eff={...eff,hp:dmg};
+  }
+  const d=applyEff(eff); if(ok&&c.post) d.push(...applyEff(c.post));
+  let next=next0; if(typeof next==='function') next=next(S);
   const lines=[...(out.r||[])];
   if(S.stats.hp<=0){
     if(S.inv.htp){S.inv.htp--;S.stats.hp=1;lines.push('SYS|Hộ Thân Phù vỡ vụn. Ký chủ giữ được một hơi thở.');}
@@ -3500,9 +3565,10 @@ function titleHTML(){
   return `<div class="title gut"><div class="seal">重生</div><h1>Trùng Sinh Đảo Thế</h1>
   <p>Một nghìn kiếp. Một nghìn thân phận. Một con đường trở về.</p>
   ${info}
-  <div class="row">${has?'<button class="btn" data-a="cont">Chơi tiếp</button>':''}<button class="btn${has?' ghost':''}" data-a="new">${has?(confirmNew?'Bấm lần nữa: xóa tiến trình cũ':'Chơi mới'):'Bắt đầu'}</button></div>
+  ${useFB()&&!fbUser&&!guest?`<div class="row"><button class="btn" data-a="glogin">${fbReady?'Đăng nhập bằng Google':'Đang tải…'}</button></div><div class="row"><button class="btn ghost sm" data-a="guest">Chơi không đăng nhập (chỉ lưu trên máy này)</button></div>`:`<div class="row">${has?'<button class="btn" data-a="cont">Chơi tiếp</button>':''}`}${useFB()&&!fbUser&&!guest?'':`<button class="btn${has?' ghost':''}" data-a="new">${has?(confirmNew?'Bấm lần nữa: xóa tiến trình cũ':'Chơi mới'):'Bắt đầu'}</button></div>`}
+  ${useFB()?(fbUser?`<p style="font-size:13px">Đã đăng nhập: <b>${(fbUser.displayName||fbUser.email||'').replace(/[<>&"]/g,'')}</b> · tiến trình lưu theo tài khoản Google <button class="btn ghost sm" data-a="glogout">Đăng xuất</button></p>`:'<p style="font-size:13px;color:var(--gold)">Đăng nhập Google để lưu tiến trình, đổi máy vẫn chơi tiếp được.</p>'):''}
   <div class="row"><button class="btn ghost sm" data-a="savesheet">Nhập mã lưu game</button></div>
-  <p class="label">100 kiếp · bản thử nghiệm</p></div>`;
+  <p class="label">100 kiếp · bản thử nghiệm · v10</p></div>`;
 }
 function playHTML(){
   const L=life(), sc=L.scenes[S.node]; const lines=seq(), n=lines.length, done=S.li>=n;
@@ -3599,7 +3665,7 @@ function openSheet(kind){
   else if(kind==='save'){ title='Lưu game';
     const inGame=S.phase!=='title';
     body=`${inGame?`<p style="margin:0 0 8px">Game tự lưu sau mỗi câu, mỗi lựa chọn. Thoát ra lúc nào, lần sau bấm <b>Chơi tiếp</b> là về đúng chỗ.</p>
-    <div class="sys"><span class="tag">Trạng thái</span>${cloud&&cloudOK?'Đã lưu vào tài khoản Claude của bạn: mở trên máy khác vẫn chơi tiếp được.':'Đang lưu trên trình duyệt này. Muốn chuyển sang máy khác thì dùng mã lưu bên dưới.'}${S.savedAt?`<br>Lần lưu gần nhất: ${fmtTime(S.savedAt)}`:''}</div>
+    <div class="sys"><span class="tag">Trạng thái</span>${cloud&&cloudOK?(useFB()?'Đã lưu vào tài khoản Google của bạn: mở trên máy khác, đăng nhập lại là chơi tiếp.':'Đã lưu vào tài khoản Claude của bạn: mở trên máy khác vẫn chơi tiếp được.'):'Đang lưu trên trình duyệt này. Muốn chuyển sang máy khác thì dùng mã lưu bên dưới.'}${S.savedAt?`<br>Lần lưu gần nhất: ${fmtTime(S.savedAt)}`:''}</div>
     <h4 style="margin:14px 0 6px;font-family:var(--f-display);font-size:19px">Mã lưu game</h4>
     <p style="margin:0 0 8px;font-size:13px;color:var(--muted)">Sao chép mã này cất đi (dán vào ghi chú, Zalo…). Mất tiến trình hoặc đổi máy thì dán lại để chơi tiếp.</p>
     <textarea id="savecode" readonly rows="3" style="width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:8px;font-size:11px;word-break:break-all">${encodeSave(S)}</textarea>
@@ -3637,6 +3703,9 @@ document.addEventListener('click',e=>{
       confirmNew=false; S=fresh(); S.phase='sys'; render(); save(); break; }
     case 'cont': S=getSave()||fresh(); if(S.li==null) S.li=0; if(S.phase==='title') S.phase='sys'; render(); break;
     case 'savesheet': openSheet('save'); break;
+    case 'glogin': gLogin(); break;
+    case 'glogout': if(fbAuth) fbAuth.signOut(); break;
+    case 'guest': guest=true; render(); break;
     case 'copycode': { const ta=$('savecode'); const ok=()=>toast('Đã sao chép mã lưu.');
       try{navigator.clipboard.writeText(ta.value).then(ok,()=>{ta.select();toast('Mã đã được chọn, giữ để sao chép.')})}catch(e){ta.select();toast('Mã đã được chọn, giữ để sao chép.')} break; }
     case 'loadcode': { try{ const o=decodeSave($('loadcode').value); S=o; if(S.li==null) S.li=0; if(S.phase==='title') S.phase='sys'; closeSheet(); confirmNew=false; render(); save(); toast('Đã nạp tiến trình.'); }
@@ -3655,7 +3724,7 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ---- boot ---- */
-function start(data){ S=(data&&data.S)||fresh(); if(S.phase!=='title'&&!(data&&data.S)) S.phase='title'; render(); initCloud(); }
+function start(data){ S=(data&&data.S)||fresh(); if(S.phase!=='title'&&!(data&&data.S)) S.phase='title'; render(); initCloud(); initFirebase(); }
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 </script>
