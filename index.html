@@ -75,13 +75,13 @@ header.hud{display:flex;align-items:center;gap:12px;padding-block:10px;border-bo
 @keyframes fadec{from{opacity:0;transform:translateY(calc(-50% + 4px))}to{opacity:1;transform:translateY(-50%)}}
 .box .who{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--jade);margin-bottom:2px}
 .box.me .who{color:var(--gold)}
-.box .txt{font-size:15.5px;line-height:1.55}
+.box .txt{font-size:calc(15.5px*var(--ts,1));line-height:1.55}
 .box.nar .txt{font-style:italic;color:#ddd6c4}
 .box.sys{border-color:var(--jade);background:rgba(12,30,30,.92)}
 .box.sys .who{text-transform:uppercase;letter-spacing:.14em;font-size:11px}
 .box.wish{border-color:var(--blood);background:rgba(40,12,18,.93)}
 .box.wish .who{color:var(--blood);text-transform:uppercase;letter-spacing:.14em;font-size:11px}
-.box.wish .txt{font-family:var(--f-display);font-size:21px;font-style:italic;line-height:1.3}
+.box.wish .txt{font-family:var(--f-display);font-size:calc(21px*var(--ts,1));font-style:italic;line-height:1.3}
 .box.dd{display:flex;gap:10px;align-items:flex-start}
 .box.dd .eggsvg{flex:none;width:40px;height:50px}
 .box.dd .who{color:var(--gold)}
@@ -95,7 +95,7 @@ header.hud{display:flex;align-items:center;gap:12px;padding-block:10px;border-bo
 .stage .verdict{position:absolute;top:40px;left:10px}
 .panel{position:absolute;left:8px;right:8px;top:50%;transform:translateY(-50%);max-height:calc(100% - 88px);overflow-y:auto;background:rgba(17,18,34,.94);border:1px solid var(--line);border-radius:8px;padding:10px;animation:fadec .3s both}
 .choices{display:flex;flex-direction:column;gap:8px}
-.choice{text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;line-height:1.4;transition:border-color .15s,transform .15s}
+.choice{font-size:calc(1em*var(--ts,1));text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:10px 12px;line-height:1.4;transition:border-color .15s,transform .15s}
 .choice:hover{border-color:var(--gold);transform:translateX(2px)}
 .choice .reqs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{font-size:11.5px;border-radius:999px;padding:1px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
@@ -175,13 +175,19 @@ footer.bar{border-top:1px solid var(--line);padding-block:10px;display:flex;alig
 .asks{display:flex;flex-wrap:wrap;gap:8px}
 .asks button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
 
+.setrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.setrow .n{flex:1;min-width:0}
+.setrow .n small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+.setrow input[type=range]{flex:1.4;min-width:0;accent-color:var(--gold)}
+.seg{display:flex;gap:6px}
+.seg .btn.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
 @media (max-width:560px){
   body{font-size:14.5px}
   .mid{grid-template-columns:58px minmax(0,1fr) 58px;gap:6px}
   .stat{padding:6px 5px 7px}
   .stat .k{font-size:9.5px}
   .stat .v{font-size:15px}
-  .box .txt{font-size:15px}
+  .box .txt{font-size:calc(15px*var(--ts,1))}
   .hud .life{font-size:16px}
   .hud .life small{display:none}
   header.hud{gap:8px}
@@ -3552,7 +3558,7 @@ function boxHTML(l,idx,n){
 function reqChips(req){return Object.entries(req).map(([k,v])=>`<span class="chip ${S.stats[k]>=v?'ok':'no'}">${STATS[k]} ≥ ${v}</span>`).join('')}
 function statHTML(k){const v=S.stats[k];return `<div class="stat ${k}" id="st-${k}"><span class="k">${STATS[k]}</span><span class="v num">${v}</span><div class="bar"><i style="width:${v}%"></i></div></div>`}
 function hud(sub){return `<header class="hud gut"><div class="life">${sub}</div>
-  <div class="pill ls">Thọ mệnh <b class="num">${S.lifespan}</b></div><div class="pill pt">Điểm <b class="num">${S.points}</b></div><button class="btn ghost sm" data-a="music" aria-label="Bật tắt nhạc">${musicOn?'🔊':'🔇'}</button><button class="btn ghost sm" data-a="savesheet">Lưu</button></header>`}
+  <div class="pill ls">Thọ mệnh <b class="num">${S.lifespan}</b></div><div class="pill pt">Điểm <b class="num">${S.points}</b></div><button class="btn ghost sm" data-a="settings" aria-label="Cài đặt">⚙</button><button class="btn ghost sm" data-a="savesheet">Lưu</button></header>`}
 
 function render(){
   const app=$('app');
@@ -3567,8 +3573,8 @@ function titleHTML(){
   ${info}
   ${useFB()&&!fbUser&&!guest?`<div class="row"><button class="btn" data-a="glogin">${fbReady?'Đăng nhập bằng Google':'Đang tải…'}</button></div><div class="row"><button class="btn ghost sm" data-a="guest">Chơi không đăng nhập (chỉ lưu trên máy này)</button></div>`:`<div class="row">${has?'<button class="btn" data-a="cont">Chơi tiếp</button>':''}`}${useFB()&&!fbUser&&!guest?'':`<button class="btn${has?' ghost':''}" data-a="new">${has?(confirmNew?'Bấm lần nữa: xóa tiến trình cũ':'Chơi mới'):'Bắt đầu'}</button></div>`}
   ${useFB()?(fbUser?`<p style="font-size:13px">Đã đăng nhập: <b>${(fbUser.displayName||fbUser.email||'').replace(/[<>&"]/g,'')}</b> · tiến trình lưu theo tài khoản Google <button class="btn ghost sm" data-a="glogout">Đăng xuất</button></p>`:'<p style="font-size:13px;color:var(--gold)">Đăng nhập Google để lưu tiến trình, đổi máy vẫn chơi tiếp được.</p>'):''}
-  <div class="row"><button class="btn ghost sm" data-a="savesheet">Nhập mã lưu game</button></div>
-  <p class="label">100 kiếp · bản thử nghiệm · v12</p></div>`;
+  <div class="row"><button class="btn ghost sm" data-a="savesheet">Nhập mã lưu game</button><button class="btn ghost sm" data-a="settings">⚙ Cài đặt</button><button class="btn ghost sm" data-a="log">${hasNews()?'🔔 ':''}Có gì mới</button></div>
+  <p class="label">100 kiếp · bản thử nghiệm · ${VERSION}</p></div>`;
 }
 function playHTML(){
   const L=life(), sc=L.scenes[S.node]; const lines=seq(), n=lines.length, done=S.li>=n;
@@ -3675,6 +3681,18 @@ function openSheet(kind){
     <button class="btn sm" data-a="loadcode" style="margin-top:8px">Nạp và chơi tiếp</button>
     <p id="loadmsg" style="font-size:13px;color:var(--blood);margin:6px 0 0"></p>`;
   }
+  else if(kind==='log'){ title='Có gì mới'; markSeen();
+    body=`<p style="margin:0 0 4px;color:var(--muted);font-size:13px">Phiên bản hiện tại: <b class="num" style="color:var(--text)">${VERSION}</b></p>${changelogHTML()}`;
+  }
+  else if(kind==='set'){ title='Cài đặt';
+    const sz=Math.round((settings.ts||1)*100);
+    body=`<div class="setrow"><div class="n">Nhạc nền<small id="trackname">${trackLabel()}</small></div><button class="btn sm" data-a="music" data-long="1">${musicOn?'Đang bật':'Đang tắt'}</button></div>
+    <div class="setrow"><div class="n">Âm lượng</div><input id="vol" type="range" min="0" max="100" step="5" value="${Math.round(BGM.volume*100)}" aria-label="Âm lượng"><b class="num" id="volv" style="min-width:42px;text-align:right">${Math.round(BGM.volume*100)}%</b></div>
+    <div class="setrow"><div class="n">Chuyển bài<small>Nghe bài tiếp theo trong danh sách</small></div><button class="btn sm" data-a="nexttrack">Bài kế ▶</button></div>
+    <div class="setrow"><div class="n">Cỡ chữ<small>Chữ lời thoại và các lựa chọn</small></div><div class="seg">${[['Nhỏ',.9],['Vừa',1],['Lớn',1.2]].map(([l,v])=>`<button class="btn sm ghost${sz===Math.round(v*100)?' on':''}" data-a="fs" data-v="${v}">${l}</button>`).join('')}</div></div>
+    <div class="setrow"><div class="n">Có gì mới<small>Xem các lần cập nhật game · ${VERSION}</small></div><button class="btn sm" data-a="log">Xem</button></div>
+    <p style="font-size:12px;color:var(--muted);margin:12px 0 0">Cài đặt được lưu trên máy này. Phần lưu game nằm ở nút “Lưu”.</p>`;
+  }
   else { title='Đản Đản';
     body=`<div class="chat">${S.chat.length?S.chat.map(([w,t])=>`<div class="msg ${w}">${t}</div>`).join(''):'<div class="msg dd">Ký chủ gọi Đản Đản hả? Đản Đản không quyết định giùm được đâu, nhưng nói chuyện thì giỏi lắm!</div>'}</div>
     <div class="asks">${Object.keys(DD).map(q=>`<button data-ask="${q}">${q}</button>`).join('')}</div>`;
@@ -3702,7 +3720,11 @@ document.addEventListener('click',e=>{
     case 'new': { const sv=getSave(); if(sv&&sv.phase&&sv.phase!=='title'&&!confirmNew){confirmNew=true;render();break;}
       confirmNew=false; S=fresh(); S.phase='sys'; render(); save(); break; }
     case 'cont': S=getSave()||fresh(); if(S.li==null) S.li=0; if(S.phase==='title') S.phase='sys'; render(); break;
+    case 'settings': openSheet('set'); break;
+    case 'log': openSheet('log'); break;
     case 'music': toggleMusic(); break;
+    case 'nexttrack': playTrack(trackNo+1); break;
+    case 'fs': setTextSize(t.dataset.v); break;
     case 'savesheet': openSheet('save'); break;
     case 'glogin': gLogin(); break;
     case 'glogout': if(fbAuth) fbAuth.signOut(); break;
@@ -3724,27 +3746,48 @@ document.addEventListener('keydown',e=>{
   if(S&&S.phase==='play'&&$('sheet').hidden&&(e.key===' '||e.key==='Enter')&&document.querySelector('.stage[data-a="adv"]')){e.preventDefault();advance();}
 });
 
-/* ---- nhạc nền ---- */
-let musicOn=true; try{musicOn=localStorage.getItem('tsdt_music')!=='off'}catch(e){}
+/* ---- thông báo cập nhật ----
+   Mỗi lần sửa game: thêm một mục MỚI Ở TRÊN CÙNG của CHANGELOG và đổi VERSION cho khớp. */
+const VERSION='v13';
+const CHANGELOG=[
+ {v:'v13',d:'05/12/2026',items:['Thêm mục ⚙ Cài đặt: bật/tắt nhạc, chỉnh âm lượng, chuyển bài, đổi cỡ chữ (nhỏ/vừa/lớn).','Thêm mục “Có gì mới” để xem các lần cập nhật. Có bản mới thì game tự báo một lần.']},
+ {v:'v12',d:'05/12/2026',items:['Thêm bài nhạc thứ 2. Nhạc nền giờ phát lần lượt từng bài rồi quay lại từ đầu.']},
+ {v:'v11',d:'05/12/2026',items:['Thêm nhạc nền cho game, có nút loa để bật/tắt. Nhạc bắt đầu khi bạn chạm vào màn hình.']},
+ {v:'v10',d:'05/12/2026',items:['Giảm thọ mệnh bị trừ mỗi lần thất bại từ 50 xuống 20.','Mỗi câu hỏi luôn có ít nhất một đường đúng, không còn cảnh bấm câu nào cũng chết.','Các kiếp độ khó Đinh (dễ) dễ hơn một chút.','Sửa chữ “Độ khó” ở phần mở đầu mỗi kiếp cho khớp với độ khó thật.','Đưa hộp lời thoại và bảng lựa chọn lên giữa màn hình cho dễ đọc, dễ bấm.']}
+];
+function changelogHTML(){
+  return CHANGELOG.map((c,i)=>`<div style="padding:10px 0;${i?'border-top:1px solid var(--line)':''}"><div style="display:flex;align-items:baseline;gap:8px"><b class="num" style="color:var(--gold);font-size:17px">${c.v}</b>${i===0?'<span class="chip ok" style="font-size:11px">Mới nhất</span>':''}<span style="color:var(--muted);font-size:12px;margin-left:auto">${c.d}</span></div><ul style="margin:6px 0 0;padding-left:18px">${c.items.map(x=>`<li style="margin:3px 0">${x}</li>`).join('')}</ul></div>`).join('');
+}
+function markSeen(){ try{localStorage.setItem('tsdt_seen',VERSION)}catch(e){} }
+function hasNews(){ try{return localStorage.getItem('tsdt_seen')!==VERSION}catch(e){return false} }
+
+/* ---- cài đặt & nhạc nền ---- */
+let settings={music:true,vol:.45,ts:1};
+try{ Object.assign(settings,JSON.parse(localStorage.getItem('tsdt_set')||'{}')); if(localStorage.getItem('tsdt_music')==='off'&&!localStorage.getItem('tsdt_set')) settings.music=false; }catch(e){}
+settings.vol=Math.min(1,Math.max(0,+settings.vol||0)); settings.ts=[.9,1,1.2].includes(+settings.ts)?+settings.ts:1;
+let musicOn=!!settings.music;
+function saveSettings(){ settings.music=musicOn; settings.vol=BGM.volume; try{localStorage.setItem('tsdt_set',JSON.stringify(settings))}catch(e){} }
+function applyTextSize(){ document.documentElement.style.setProperty('--ts',settings.ts); }
 const TRACKS=['music.mp3','music2.mp3']; /* thêm bài mới: bỏ file vào kho rồi thêm tên vào danh sách này */
 let trackNo=0;
-const BGM=new Audio(TRACKS[0]); BGM.volume=.45; BGM.preload='auto';
-BGM.addEventListener('ended',()=>{ trackNo=(trackNo+1)%TRACKS.length; BGM.src=TRACKS[trackNo]; if(musicOn) BGM.play().catch(()=>{}); });
+const BGM=new Audio(TRACKS[0]); BGM.volume=settings.vol; BGM.preload='auto';
+function trackLabel(){ return musicOn?`Đang phát bài ${trackNo+1}/${TRACKS.length}`:'Nhạc đang tắt'; }
+function playTrack(n){ trackNo=((n%TRACKS.length)+TRACKS.length)%TRACKS.length; BGM.src=TRACKS[trackNo]; if(musicOn) BGM.play().catch(()=>{}); const e=document.getElementById('trackname'); if(e) e.textContent=trackLabel(); }
+BGM.addEventListener('ended',()=>playTrack(trackNo+1));
 let bgmErr=0;
 BGM.addEventListener('playing',()=>{bgmErr=0});
-BGM.addEventListener('error',()=>{ if(++bgmErr<=TRACKS.length&&TRACKS.length>1){ trackNo=(trackNo+1)%TRACKS.length; BGM.src=TRACKS[trackNo]; if(musicOn) BGM.play().catch(()=>{}); } });
+BGM.addEventListener('error',()=>{ if(++bgmErr<=TRACKS.length&&TRACKS.length>1) playTrack(trackNo+1); });
 function ensureBGM(){ if(musicOn&&BGM.paused) BGM.play().catch(()=>{}); }
-function paintMusicBtn(){ document.querySelectorAll('[data-a="music"]').forEach(b=>{b.textContent=musicOn?'🔊':'🔇'}); }
-function toggleMusic(){
-  musicOn=!musicOn; try{localStorage.setItem('tsdt_music',musicOn?'on':'off')}catch(e){}
-  if(musicOn) BGM.play().catch(()=>{}); else BGM.pause();
-  paintMusicBtn();
-}
+function paintMusicBtn(){ document.querySelectorAll('[data-a="music"]').forEach(b=>{b.textContent=b.dataset.long?(musicOn?'Đang bật':'Đang tắt'):(musicOn?'🔊':'🔇')}); const e=document.getElementById('trackname'); if(e) e.textContent=trackLabel(); }
+function toggleMusic(){ musicOn=!musicOn; saveSettings(); if(musicOn) BGM.play().catch(()=>{}); else BGM.pause(); paintMusicBtn(); }
+function setTextSize(v){ settings.ts=+v; saveSettings(); applyTextSize(); if(!$('sheet').hidden) openSheet('set'); }
+applyTextSize();
 ['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,ensureBGM,{passive:true}));
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) BGM.pause(); else ensureBGM(); });
+document.addEventListener('input',e=>{ if(e.target&&e.target.id==='vol'){ BGM.volume=e.target.value/100; const v=document.getElementById('volv'); if(v) v.textContent=e.target.value+'%'; saveSettings(); } });
 
 /* ---- boot ---- */
-function start(data){ S=(data&&data.S)||fresh(); if(S.phase!=='title'&&!(data&&data.S)) S.phase='title'; render(); initCloud(); initFirebase(); }
+function start(data){ S=(data&&data.S)||fresh(); if(S.phase!=='title'&&!(data&&data.S)) S.phase='title'; render(); initCloud(); initFirebase(); if(hasNews()&&S.phase==='title') setTimeout(()=>{ if($('sheet').hidden) openSheet('log'); },400); }
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 </script>
