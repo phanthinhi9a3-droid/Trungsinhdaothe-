@@ -264,7 +264,7 @@ function eggSVG(m='normal'){
 /* ================= DỮ LIỆU ================= */
 const STATS={hp:'Sức khỏe',tai:'Tài lực',the:'Thể lực',suc:'Sức mạnh',tri:'Trí tuệ',nang:'Năng lực',mi:'Mị lực',danh:'Danh vọng'};
 const LEFT=['hp','tai','the','suc'], RIGHT=['tri','nang','mi','danh'];
-const START_LIFESPAN=1000, FAIL_COST=50, START_POINTS=120, WIN_BONUS=150, KEEP_CAP=20;
+const START_LIFESPAN=1000, FAIL_COST=20, START_POINTS=120, WIN_BONUS=150, KEEP_CAP=20;
 
 const SHOP=[
   {id:'hxd',name:'Hồi Xuân Đan',price:60,desc:'Sức khỏe +30. Dùng trong kiếp.',use:{hp:30}},
@@ -296,7 +296,7 @@ const L1={
       'Kiếp trước, Tĩnh vương bị Thái tử vu tội mưu phản, chết ở Huyền Vũ môn.',
       'Tô gia bị tru di. Nàng uống rượu độc theo chàng.',
       'WISH|Ta chỉ mong chàng ngồi lên ngai vàng, và Tô gia được bình an.',
-      'SYS|Nhiệm vụ: giúp Tĩnh vương đăng cơ. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: giúp Tĩnh vương đăng cơ. Thất bại: −20 thọ mệnh.',
       'DD|Đăng cơ là gì vậy? Là… đăng ký cơm hả?'],
       choices:[{t:'Bắt đầu',next:'s1'}]},
     s1:{title:'Người chồng xa lạ',bg:'bridal',lines:[
@@ -430,7 +430,7 @@ const L2={
       'Ngươi là Lục Tiểu Thảo, tạp dịch Thanh Vân Tông.',
       'Liễu Như Yên vì ghen ghét mà đẩy nàng xuống đây.',
       'WISH|Ta muốn vào nội môn, và bắt Liễu Như Yên quỳ trước mặt ta.',
-      'SYS|Nhiệm vụ: vào nội môn, khiến Liễu Như Yên nhận tội. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: vào nội môn, khiến Liễu Như Yên nhận tội. Thất bại: −20 thọ mệnh.',
       'DD.cry|Đau không ký chủ? Đản Đản thổi phù phù nè.'],
       choices:[{t:'Bắt đầu',next:'t1'}]},
     t1:{title:'Đáy vực',bg:'abyss',lines:[
@@ -540,7 +540,7 @@ HL.push({
       'Ba tháng trước, người ta vớt chị lên từ giếng cổ. Nói là trượt chân.',
       'Kiếp trước, Tiểu Vũ lén điều tra. Nàng bị đánh chết bằng trượng giữa sân.',
       'WISH|Ta muốn rửa oan cho tỷ tỷ. Kẻ hại tỷ phải đền tội.',
-      'SYS|Nhiệm vụ: lật lại án Lâm Thanh Hà, khiến hung thủ đền tội. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: lật lại án Lâm Thanh Hà, khiến hung thủ đền tội. Thất bại: −20 thọ mệnh.',
       'DD.cry|Tỷ tỷ của nguyên chủ tội nghiệp quá… Đản Đản khóc ướt vỏ rồi.'],
       choices:[{t:'Bắt đầu',next:'h3_2'}]},
     h3_2:{title:'Chiếc áo rách',bg:'manor',lines:[
@@ -672,7 +672,7 @@ HL.push({
       'Kiếp trước, nàng về nhà họ Giang. Bị Giang Uyển Nhu vu đủ đường.',
       'Cha mẹ tin người con nuôi. Một đêm mưa, xe nàng mất phanh trên cầu.',
       'WISH|Ta muốn lấy lại tên mình. Và cho cha mẹ thấy ai mới thật lòng thương họ.',
-      'SYS|Nhiệm vụ: lấy lại thân phận, khiến cha mẹ nhìn rõ sự thật. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: lấy lại thân phận, khiến cha mẹ nhìn rõ sự thật. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h4_2'}]},
     h4_2:{title:'Tiệc nhận thân',bg:'manor',lines:[
       'Biệt thự nhà họ Giang. Tiệc nhận con gái ruột.',
@@ -818,7 +818,7 @@ HL.push({
       'Kiếp trước, một đạo sĩ đến thu yêu. Tử Hiên lao ra chắn kiếm.',
       'Chàng chết trong lòng nàng. Nàng bị nhốt vào hồ lô, tan thành khói.',
       'WISH|Ta muốn chàng đỗ Trạng nguyên. Và chúng ta được sống yên ổn.',
-      'SYS|Nhiệm vụ: giúp Lý Tử Hiên đỗ Trạng nguyên, cả hai bình an. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: giúp Lý Tử Hiên đỗ Trạng nguyên, cả hai bình an. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h5_2'}]},
     h5_2:{title:'Lều tranh',bg:'village',lines:[
       'Lều tranh dột nát. Tử Hiên sốt cao, tay vẫn ôm sách.',
@@ -953,7 +953,7 @@ HL.push({
       'Rồi vị hôn phu Tam hoàng tử và em gái nàng giấu thư thông địch vào phủ.',
       'Hoắc gia ba trăm người bị xử trảm. Nàng chết trong ngục, mắt không nhắm.',
       'WISH|Ta muốn Hoắc gia sạch án oan. Và kiếp này, không gả cho kẻ phản bội.',
-      'SYS|Nhiệm vụ: cứu Hoắc gia khỏi án oan, từ hôn Tam hoàng tử. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: cứu Hoắc gia khỏi án oan, từ hôn Tam hoàng tử. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h6_2'}]},
     h6_2:{title:'Sính lễ',bg:'manor',lines:[
       'Sáng hôm sau, Tam hoàng tử <b>Tiêu Dịch Hằng</b> đến phủ.',
@@ -1080,7 +1080,7 @@ HL.push({
       'Bị vu dùng bùa yểm, nàng bị đày vào lãnh cung cùng con trai sáu tuổi.',
       'Kiếp trước, đêm đông chí, Hựu nhi uống một bát canh rồi không tỉnh lại.',
       'WISH|Ta chỉ cần Hựu nhi sống. Sống, và đứng ở nơi không ai dám hại nó.',
-      'SYS|Nhiệm vụ: bảo vệ Lục hoàng tử, đưa nó lên ngôi Thái tử. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: bảo vệ Lục hoàng tử, đưa nó lên ngôi Thái tử. Thất bại: −20 thọ mệnh.',
       'Hựu nhi|Mẫu phi… con đói.'],
       choices:[{t:'Bắt đầu',next:'h7_2'}]},
     h7_2:{title:'Bát canh đông chí',bg:'snow',lines:[
@@ -1210,7 +1210,7 @@ HL.push({
       'Kiếp trước, thợ săn <b>Lăng Phong</b> cứu nàng giữa bầy sói.',
       'Rồi chàng chết vì nàng, trong một đêm trăng đỏ.',
       'WISH|Ta nợ chàng một mạng. Trả xong, ta mới yên lòng về trời.',
-      'SYS|Nhiệm vụ: trả ân tình cho Lăng Phong, rồi trở về Thiên giới. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: trả ân tình cho Lăng Phong, rồi trở về Thiên giới. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h8_2'}]},
     h8_2:{title:'Rừng trăng',bg:'forest',lines:[
       'Ngươi vào rừng hái thuốc cho mẹ. Trời tối lúc nào không hay.',
@@ -1338,7 +1338,7 @@ HL.push({
       'Kiếp trước, công ty ép nàng đóng vai lót đường cho <b>Bạch Lộ</b>.',
       'Bạch Lộ thuê thủy quân bôi nhọ nàng. Nàng trầm cảm, rời giới trong nhục nhã.',
       'WISH|Ta muốn lấy lại danh dự. Và đứng trên sân khấu, cầm cúp Ảnh hậu.',
-      'SYS|Nhiệm vụ: rửa sạch tiếng xấu, đoạt giải Ảnh hậu. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: rửa sạch tiếng xấu, đoạt giải Ảnh hậu. Thất bại: −20 thọ mệnh.',
       'DD|Ảnh hậu là… hậu cung của ảnh hả ký chủ?'],
       choices:[{t:'Bắt đầu',next:'h9_2'}]},
     h9_2:{title:'Buổi thử vai',bg:'studio',lines:[
@@ -1468,7 +1468,7 @@ HL.push({
       'Nàng bị dồn tới <b>Đoạn Hồn nhai</b>. Không ai đến cứu.',
       'Kẻ dẫn đầu là minh chủ <b>Nhạc Thanh Phong</b>. Thiên hạ gọi hắn là Quân tử kiếm.',
       'WISH|Ta muốn giáo chúng được sống. Và muốn thiên hạ thấy mặt thật của Nhạc Thanh Phong.',
-      'SYS|Nhiệm vụ: bảo toàn Huyết Nguyệt giáo, vạch trần ngụy quân tử. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: bảo toàn Huyết Nguyệt giáo, vạch trần ngụy quân tử. Thất bại: −20 thọ mệnh.',
       'DD|Ngụy quân tử là… quân tử bị ngụy trang thành cái cây hả?'],
       choices:[{t:'Bắt đầu',next:'h10_2'}]},
     h10_2:{title:'Huyết Nguyệt điện',bg:'hall',lines:[
@@ -1599,7 +1599,7 @@ HL.push({
       'Kiếp trước, chiến tranh vẫn nổ ra. Nàng bị trói trước trận làm con tin.',
       'Hai bên đều không lùi. Nàng chết giữa hai lằn tên.',
       'WISH|Ta không muốn ai phải chết vì ta nữa. Xin đừng để hai nước đánh nhau.',
-      'SYS|Nhiệm vụ: ngăn chiến tranh giữa Đại Thịnh và Hách Liên. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: ngăn chiến tranh giữa Đại Thịnh và Hách Liên. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h11_2'}]},
     h11_2:{title:'Đêm đầu trong lều',bg:'bridal',lines:[
       'Lều da trắng, nến đỏ mang từ Trung Nguyên sang.',
@@ -1730,7 +1730,7 @@ HL.push({
       'Kiếp trước nàng nói thấy hồn Mạn ướt sũng đứng khóc. Cả trường gọi nàng là con điên.',
       'Nàng bị đưa vào viện. Hồn Mạn ở lại hồ, mãi mãi.',
       'WISH|Tớ chỉ muốn biết đêm đó Mạn gặp chuyện gì… và cho Mạn được đi yên ổn.',
-      'SYS|Nhiệm vụ: tìm ra sự thật, giúp hồn Tô Tiểu Mạn siêu thoát. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: tìm ra sự thật, giúp hồn Tô Tiểu Mạn siêu thoát. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h12_2'}]},
     h12_2:{title:'Hồ sau trường',bg:'river',lines:[
       'Chạng vạng. Mặt hồ đen như mực.',
@@ -1873,7 +1873,7 @@ HL.push({
       'Kiếp trước, xác mẹ bị quấn chiếu ném ra bãi tha ma.',
       'Còn nàng bị ép làm thiếp thứ chín cho Tào đại nhân, sáu mươi tuổi.',
       'WISH|Con chỉ mong mẹ được nằm trong quan tài tử tế… và con được tự chọn người mình gả.',
-      'SYS|Nhiệm vụ: an táng Liễu di nương đàng hoàng, tự định hôn sự. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: an táng Liễu di nương đàng hoàng, tự định hôn sự. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h13_2'}]},
     h13_2:{title:'Linh đường lạnh',bg:'manor',lines:[
       'Thi thể mẹ nằm trên tấm phản gỗ. Không nhang, không nến.',
@@ -2008,7 +2008,7 @@ HL.push({
       'Kiếp trước, nàng thấy dao găm của sát thủ <b>Dạ Ảnh</b> cạnh xác cha.',
       'Nàng đuổi giết hắn ba năm. Hắn chết. Kẻ thật sự đứng cười sau lưng nàng.',
       'WISH|Con muốn biết ai đã giết cha… và dựng lại lá cờ Phi Vân.',
-      'SYS|Nhiệm vụ: tìm kẻ chủ mưu, trùng lập Phi Vân sơn trang. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: tìm kẻ chủ mưu, trùng lập Phi Vân sơn trang. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h14_2'}]},
     h14_2:{title:'Truy sát',bg:'forest',lines:[
       'Ngươi bò ra khỏi đống tro. Tiếng vó ngựa đuổi sát sau lưng.',
@@ -2152,7 +2152,7 @@ HL.push({
       'Cả Long tộc bị phong ấn dưới Tỏa Long tháp. Chỉ mình nàng thoát.',
       'Nàng khóc bảy ngày bảy đêm, rồi tan thành bọt biển.',
       'WISH|Phụ vương, các ca ca… Ta chỉ muốn đưa mọi người trở về.',
-      'SYS|Nhiệm vụ: cứu Long tộc khỏi phong ấn. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: cứu Long tộc khỏi phong ấn. Thất bại: −20 thọ mệnh.',
       'DD|Bọt biển… là bọt xà phòng hả? Có thơm không ký chủ?'],
       choices:[{t:'Bắt đầu',next:'h15_2'}]},
     h15_2:{title:'Thiên binh giáng thế',bg:'sea',lines:[
@@ -2290,7 +2290,7 @@ HL.push({
       'Bạn thân Hứa Mạn đứng sau lưng hắn, mỉm cười.',
       'Nàng mất trắng, chết trong viện dưỡng lão. Không ai đến thăm.',
       'WISH|Tống Thị là tâm huyết của cha ta. Ta muốn lấy lại, và bắt họ trả giá.',
-      'SYS|Nhiệm vụ: đoạt lại Tống Thị, trừng trị hai kẻ phản bội. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: đoạt lại Tống Thị, trừng trị hai kẻ phản bội. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h16_2'}]},
     h16_2:{title:'Bản ủy quyền',bg:'office',lines:[
       'Cửa mở. Chu Dịch bước vào, tay cầm ly cà phê.',
@@ -2424,7 +2424,7 @@ HL.push({
       'Kiếp trước, Hoàng thái hậu trúng độc mà băng.',
       'Thang thuốc cuối do nàng sắc. Nàng và sư phụ bị xử trảm ngoài Ngọ môn.',
       'WISH|Ta không hạ độc. Xin tìm ra kẻ đó… và đừng để sư phụ chết vì ta.',
-      'SYS|Nhiệm vụ: vạch trần kẻ hạ độc, giữ mạng mình và sư phụ. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: vạch trần kẻ hạ độc, giữ mạng mình và sư phụ. Thất bại: −20 thọ mệnh.',
       'DD.fear|Xử trảm là… cắt tóc hả? Sao ký chủ run vậy?'],
       choices:[{t:'Bắt đầu',next:'h17_2'}]},
     h17_2:{title:'Bệnh của Thái hậu',bg:'palace',lines:[
@@ -2558,7 +2558,7 @@ HL.push({
       'Kiếp trước, đồ đệ duy nhất của nàng nhập ma.',
       'Hắn một kiếm xuyên tim nàng. Máu nhuộm đỏ chín ngọn núi.',
       'WISH|Ta muốn cứu nó. Nếu không cứu được… thì để ta tự tay kết thúc.',
-      'SYS|Nhiệm vụ: ngăn đồ đệ nhập ma, hoặc thanh lý môn hộ. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: ngăn đồ đệ nhập ma, hoặc thanh lý môn hộ. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h18_2'}]},
     h18_2:{title:'Đứa trẻ dưới tuyết',bg:'snow',lines:[
       'Ngoài sơn môn, một thiếu niên quỳ trong tuyết đã ba ngày.',
@@ -2719,7 +2719,7 @@ HL.push({
       'Kiếp trước, nàng cứu một tướng quân. Chàng tử trận ngay cổng trấn.',
       'Đêm ấy, giặc Bắc Nhung đốt trụi trấn nhỏ. Nàng chết trong hiệu thuốc.',
       'WISH|Ta chỉ mong trấn nhỏ bình yên. Mọi người được ăn Tết.',
-      'SYS|Nhiệm vụ: giữ trấn Lạc Nhạn khỏi binh lửa. Thất bại: −50 thọ mệnh.'],
+      'SYS|Nhiệm vụ: giữ trấn Lạc Nhạn khỏi binh lửa. Thất bại: −20 thọ mệnh.'],
       choices:[{t:'Bắt đầu',next:'h19_2'}]},
     h19_2:{title:'Người trong tuyết',bg:'snow',lines:[
       'Ngoài trấn, tuyết lấp nửa một bộ giáp bạc.',
@@ -2872,7 +2872,7 @@ HL.push({
       'Kiếp trước, nàng vào cung, làm hoàng hậu mười năm.',
       'Rồi một bức thư giả. Ba trăm người Ôn gia bị tru di. Nàng bị ban rượu độc.',
       'WISH|Đời này, ta không muốn ai trong nhà phải chết nữa.',
-      'SYS|Nhiệm vụ: cứu Ôn gia khỏi họa tru di. Thất bại: −50 thọ mệnh.',
+      'SYS|Nhiệm vụ: cứu Ôn gia khỏi họa tru di. Thất bại: −20 thọ mệnh.',
       'Xuân Đào|Tiểu thư! Kiệu đến rồi, sắp vào cung dự tuyển!'],
       choices:[{t:'Bắt đầu',next:'h20_2'}]},
     h20_2:{title:'Điện tuyển tú',bg:'palace',lines:[
@@ -3283,7 +3283,7 @@ function genLife(n){
   const dd=d=>`DD.${d==='danger'?'fear':d==='love'?'happy':d==='final'?'normal':'happy'}|`+pick(DDG[d]);
   const sc={};
   sc[k(0)]={title:'Truyền tống',bg:'void',lines:[`SYS|Thế giới mới. Độ khó: ${diff}.`,`SYS|Thân phận: ${idn.vague}.`,`SYS|Người định mệnh: ${lv.hint}.`,dd('intro'),'SYS|Bắt đầu truyền tống.'],choices:[{t:'Nhập thân',next:k(1)}]};
-  sc[k(1)]={title:'Nhập thân',bg:G.main,dd:[pick(DDG.think)],lines:[G.wake,`Ngươi là <b>${M}</b>, ${idn.who}.`,`Kiếp trước, nàng ${idn.past}.`,'WISH|'+idn.wish,`SYS|Nhiệm vụ: ${idn.task}. Thất bại: −50 thọ mệnh.`],choices:[{t:'Bắt đầu',next:k(2)}]};
+  sc[k(1)]={title:'Nhập thân',bg:G.main,dd:[pick(DDG.think)],lines:[G.wake,`Ngươi là <b>${M}</b>, ${idn.who}.`,`Kiếp trước, nàng ${idn.past}.`,'WISH|'+idn.wish,`SYS|Nhiệm vụ: ${idn.task}. Thất bại: −20 thọ mệnh.`],choices:[{t:'Bắt đầu',next:k(2)}]};
   const e1=ev[0]; sc[k(2)]={title:e1.title,bg:e1.bg,dd:[pick(DDG.think)],lines:[...e1.lines.map(sub),dd('danger')],choices:e1.ch.map(c=>mk(c,k(3)))};
   sc[k(3)]={title:G.meet.title,bg:G.meet.bg,dd:[pick(DDG.love)],lines:[...G.meet.lines.map(sub),dd('love')],
     quest:{title:sub(Q.title),desc:sub(Q.desc),reward:'+80 điểm, +1 tiềm năng',penalty:must?'Từ chối: −80 điểm, Sức khỏe −30':'Không có',must},
