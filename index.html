@@ -175,6 +175,7 @@ footer.bar{border-top:1px solid var(--line);padding-block:10px;display:flex;alig
 .asks{display:flex;flex-wrap:wrap;gap:8px}
 .asks button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px}
 
+.gdot{position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;background:var(--blood,#e0455a);box-shadow:0 0 0 2px var(--panel,#12132a)}
 .setrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
 .setrow .n{flex:1;min-width:0}
 .setrow .n small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
@@ -3558,7 +3559,7 @@ function boxHTML(l,idx,n){
 function reqChips(req){return Object.entries(req).map(([k,v])=>`<span class="chip ${S.stats[k]>=v?'ok':'no'}">${STATS[k]} ≥ ${v}</span>`).join('')}
 function statHTML(k){const v=S.stats[k];return `<div class="stat ${k}" id="st-${k}"><span class="k">${STATS[k]}</span><span class="v num">${v}</span><div class="bar"><i style="width:${v}%"></i></div></div>`}
 function hud(sub){return `<header class="hud gut"><div class="life">${sub}</div>
-  <div class="pill ls">Thọ mệnh <b class="num">${S.lifespan}</b></div><div class="pill pt">Điểm <b class="num">${S.points}</b></div><button class="btn ghost sm" data-a="settings" aria-label="Cài đặt">⚙</button><button class="btn ghost sm" data-a="savesheet">Lưu</button></header>`}
+  <div class="pill ls">Thọ mệnh <b class="num">${S.lifespan}</b></div><div class="pill pt">Điểm <b class="num">${S.points}</b></div><button class="btn ghost sm" data-a="settings" aria-label="Cài đặt" style="position:relative">⚙${hasNews()?'<i class="gdot"></i>':''}</button><button class="btn ghost sm" data-a="savesheet">Lưu</button></header>`}
 
 function render(){
   const app=$('app');
@@ -3567,14 +3568,12 @@ function render(){
 let confirmNew=false;
 function titleHTML(){
   const sv=getSave(); const has=!!(sv&&sv.phase&&sv.phase!=='title');
-  const info=has?`<p class="num" style="color:var(--text);font-size:14px">Kiếp thứ ${sv.lifeNo} · Thọ mệnh ${sv.lifespan} · Điểm ${sv.points}${sv.savedAt?`<br><span style="color:var(--muted);font-size:12px">Lưu lúc ${fmtTime(sv.savedAt)}</span>`:''}</p>`:'';
+  const needLogin=useFB()&&!fbUser&&!guest;
   return `<div class="title gut"><div class="seal">重生</div><h1>Trùng Sinh Đảo Thế</h1>
   <p>Một nghìn kiếp. Một nghìn thân phận. Một con đường trở về.</p>
-  ${info}
-  ${useFB()&&!fbUser&&!guest?`<div class="row"><button class="btn" data-a="glogin">${fbReady?'Đăng nhập bằng Google':'Đang tải…'}</button></div><div class="row"><button class="btn ghost sm" data-a="guest">Chơi không đăng nhập (chỉ lưu trên máy này)</button></div>`:`<div class="row">${has?'<button class="btn" data-a="cont">Chơi tiếp</button>':''}`}${useFB()&&!fbUser&&!guest?'':`<button class="btn${has?' ghost':''}" data-a="new">${has?(confirmNew?'Bấm lần nữa: xóa tiến trình cũ':'Chơi mới'):'Bắt đầu'}</button></div>`}
-  ${useFB()?(fbUser?`<p style="font-size:13px">Đã đăng nhập: <b>${(fbUser.displayName||fbUser.email||'').replace(/[<>&"]/g,'')}</b> · tiến trình lưu theo tài khoản Google <button class="btn ghost sm" data-a="glogout">Đăng xuất</button></p>`:'<p style="font-size:13px;color:var(--gold)">Đăng nhập Google để lưu tiến trình, đổi máy vẫn chơi tiếp được.</p>'):''}
-  <div class="row"><button class="btn ghost sm" data-a="savesheet">Nhập mã lưu game</button><button class="btn ghost sm" data-a="settings">⚙ Cài đặt</button><button class="btn ghost sm" data-a="log">${hasNews()?'🔔 ':''}Có gì mới</button></div>
-  <p class="label">100 kiếp · bản thử nghiệm · ${VERSION}</p></div>`;
+  ${needLogin?`<div class="row"><button class="btn" data-a="glogin">${fbReady?'Đăng nhập bằng Google':'Đang tải…'}</button></div><div class="row"><button class="btn ghost sm" data-a="guest">Chơi không đăng nhập (chỉ lưu trên máy này)</button></div><p style="font-size:13px;color:var(--gold)">Đăng nhập Google để lưu tiến trình, đổi máy vẫn chơi tiếp được.</p>`
+  :`<div class="row">${has?'<button class="btn" data-a="cont">Chơi tiếp</button>':''}<button class="btn${has?' ghost':''}" data-a="new">${has?(confirmNew?'Bấm lần nữa: xóa tiến trình cũ':'Chơi mới'):'Bắt đầu'}</button></div>`}
+  </div>`;
 }
 function playHTML(){
   const L=life(), sc=L.scenes[S.node]; const lines=seq(), n=lines.length, done=S.li>=n;
@@ -3690,7 +3689,9 @@ function openSheet(kind){
     <div class="setrow"><div class="n">Âm lượng</div><input id="vol" type="range" min="0" max="100" step="5" value="${Math.round(BGM.volume*100)}" aria-label="Âm lượng"><b class="num" id="volv" style="min-width:42px;text-align:right">${Math.round(BGM.volume*100)}%</b></div>
     <div class="setrow"><div class="n">Chuyển bài<small>Nghe bài tiếp theo trong danh sách</small></div><button class="btn sm" data-a="nexttrack">Bài kế ▶</button></div>
     <div class="setrow"><div class="n">Cỡ chữ<small>Chữ lời thoại và các lựa chọn</small></div><div class="seg">${[['Nhỏ',.9],['Vừa',1],['Lớn',1.2]].map(([l,v])=>`<button class="btn sm ghost${sz===Math.round(v*100)?' on':''}" data-a="fs" data-v="${v}">${l}</button>`).join('')}</div></div>
-    <div class="setrow"><div class="n">Có gì mới<small>Xem các lần cập nhật game · ${VERSION}</small></div><button class="btn sm" data-a="log">Xem</button></div>
+    <div class="setrow"><div class="n">Lưu game<small>Sao chép mã lưu hoặc nhập mã để chơi tiếp trên máy khác</small></div><button class="btn sm" data-a="savesheet">Mở</button></div>
+    ${useFB()&&fbUser?`<div class="setrow"><div class="n">Tài khoản<small>${(fbUser.displayName||fbUser.email||'').replace(/[<>&"]/g,'')} · tiến trình lưu theo tài khoản Google</small></div><button class="btn sm ghost" data-a="glogout">Đăng xuất</button></div>`:''}
+    <div class="setrow"><div class="n">Có gì mới<small>Xem các lần cập nhật game · ${VERSION}</small></div><button class="btn sm" data-a="log">${hasNews()?'🔔 ':''}Xem</button></div>
     <p style="font-size:12px;color:var(--muted);margin:12px 0 0">Cài đặt được lưu trên máy này. Phần lưu game nằm ở nút “Lưu”.</p>`;
   }
   else { title='Đản Đản';
@@ -3727,7 +3728,7 @@ document.addEventListener('click',e=>{
     case 'fs': setTextSize(t.dataset.v); break;
     case 'savesheet': openSheet('save'); break;
     case 'glogin': gLogin(); break;
-    case 'glogout': if(fbAuth) fbAuth.signOut(); break;
+    case 'glogout': closeSheet(); if(fbAuth) fbAuth.signOut(); break;
     case 'guest': guest=true; render(); break;
     case 'copycode': { const ta=$('savecode'); const ok=()=>toast('Đã sao chép mã lưu.');
       try{navigator.clipboard.writeText(ta.value).then(ok,()=>{ta.select();toast('Mã đã được chọn, giữ để sao chép.')})}catch(e){ta.select();toast('Mã đã được chọn, giữ để sao chép.')} break; }
@@ -3748,8 +3749,9 @@ document.addEventListener('keydown',e=>{
 
 /* ---- thông báo cập nhật ----
    Mỗi lần sửa game: thêm một mục MỚI Ở TRÊN CÙNG của CHANGELOG và đổi VERSION cho khớp. */
-const VERSION='v13';
+const VERSION='v14';
 const CHANGELOG=[
+ {v:'v14',d:'05/12/2026',items:['Màn hình đầu gọn hơn: chỉ còn nút chơi và đăng nhập Google.','Lưu game / nhập mã, tài khoản, nhạc và “Có gì mới” đều nằm trong ⚙ Cài đặt khi đang chơi.','Có bản cập nhật mới thì nút ⚙ hiện chấm đỏ, không còn tự bật bảng thông báo.']},
  {v:'v13',d:'05/12/2026',items:['Thêm mục ⚙ Cài đặt: bật/tắt nhạc, chỉnh âm lượng, chuyển bài, đổi cỡ chữ (nhỏ/vừa/lớn).','Thêm mục “Có gì mới” để xem các lần cập nhật. Có bản mới thì game tự báo một lần.']},
  {v:'v12',d:'05/12/2026',items:['Thêm bài nhạc thứ 2. Nhạc nền giờ phát lần lượt từng bài rồi quay lại từ đầu.']},
  {v:'v11',d:'05/12/2026',items:['Thêm nhạc nền cho game, có nút loa để bật/tắt. Nhạc bắt đầu khi bạn chạm vào màn hình.']},
@@ -3758,7 +3760,7 @@ const CHANGELOG=[
 function changelogHTML(){
   return CHANGELOG.map((c,i)=>`<div style="padding:10px 0;${i?'border-top:1px solid var(--line)':''}"><div style="display:flex;align-items:baseline;gap:8px"><b class="num" style="color:var(--gold);font-size:17px">${c.v}</b>${i===0?'<span class="chip ok" style="font-size:11px">Mới nhất</span>':''}<span style="color:var(--muted);font-size:12px;margin-left:auto">${c.d}</span></div><ul style="margin:6px 0 0;padding-left:18px">${c.items.map(x=>`<li style="margin:3px 0">${x}</li>`).join('')}</ul></div>`).join('');
 }
-function markSeen(){ try{localStorage.setItem('tsdt_seen',VERSION)}catch(e){} }
+function markSeen(){ try{localStorage.setItem('tsdt_seen',VERSION)}catch(e){} document.querySelectorAll('.gdot').forEach(e=>e.remove()); }
 function hasNews(){ try{return localStorage.getItem('tsdt_seen')!==VERSION}catch(e){return false} }
 
 /* ---- cài đặt & nhạc nền ---- */
@@ -3787,7 +3789,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden) BGM.pause
 document.addEventListener('input',e=>{ if(e.target&&e.target.id==='vol'){ BGM.volume=e.target.value/100; const v=document.getElementById('volv'); if(v) v.textContent=e.target.value+'%'; saveSettings(); } });
 
 /* ---- boot ---- */
-function start(data){ S=(data&&data.S)||fresh(); if(S.phase!=='title'&&!(data&&data.S)) S.phase='title'; render(); initCloud(); initFirebase(); if(hasNews()&&S.phase==='title') setTimeout(()=>{ if($('sheet').hidden) openSheet('log'); },400); }
+function start(data){ S=(data&&data.S)||fresh(); if(S.phase!=='title'&&!(data&&data.S)) S.phase='title'; render(); initCloud(); initFirebase(); }
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
 </script>
