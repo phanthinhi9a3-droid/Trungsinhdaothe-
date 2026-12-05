@@ -3574,7 +3574,7 @@ function titleHTML(){
   ${info}
   ${useFB()&&!fbUser&&!guest?`<div class="row"><button class="btn" data-a="glogin">${fbReady?'Đăng nhập bằng Google':'Đang tải…'}</button></div><div class="row"><button class="btn ghost sm" data-a="guest">Chơi không đăng nhập (chỉ lưu trên máy này)</button></div>`:`<div class="row">${has?'<button class="btn" data-a="cont">Chơi tiếp</button>':''}`}${useFB()&&!fbUser&&!guest?'':`<button class="btn${has?' ghost':''}" data-a="new">${has?(confirmNew?'Bấm lần nữa: xóa tiến trình cũ':'Chơi mới'):'Bắt đầu'}</button></div>`}
   ${useFB()?(fbUser?`<p style="font-size:13px">Đã đăng nhập: <b>${(fbUser.displayName||fbUser.email||'').replace(/[<>&"]/g,'')}</b> · tiến trình lưu theo tài khoản Google <button class="btn ghost sm" data-a="glogout">Đăng xuất</button></p>`:'<p style="font-size:13px;color:var(--gold)">Đăng nhập Google để lưu tiến trình, đổi máy vẫn chơi tiếp được.</p>'):''}
-  <div class="row"><button class="btn ghost sm" data-a="savesheet">Nhập mã lưu game</button><button class="btn ghost sm" data-a="settings">⚙ Cài đặt</button><button class="btn ghost sm" data-a="log">${hasNews()?'🔔 ':''}Có gì mới</button></div>
+  <div class="row"><button class="btn ghost sm" data-a="savesheet">Nhập mã lưu game</button></div>
   </div>`;
 }
 function playHTML(){
@@ -3751,8 +3751,9 @@ document.addEventListener('keydown',e=>{
 
 /* ---- thông báo cập nhật ----
    Mỗi lần sửa game: thêm một mục MỚI Ở TRÊN CÙNG của CHANGELOG và đổi VERSION cho khớp. */
-const VERSION='v15';
+const VERSION='v16';
 const CHANGELOG=[
+ {v:'v16',d:'05/12/2026',items:['Màn hình đầu bỏ hai nút Cài đặt và Có gì mới. Hai mục này vẫn nằm trong ⚙ khi đang chơi.']},
  {v:'v15',d:'05/12/2026',items:['Trả lại thông tin tiến trình, tài khoản và các nút ở màn hình đầu. Chỉ bỏ dòng ghi “bản thử nghiệm” ở cuối.']},
  {v:'v14',d:'05/12/2026',items:['Màn hình đầu gọn hơn: chỉ còn nút chơi và đăng nhập Google.','Lưu game / nhập mã, tài khoản, nhạc và “Có gì mới” đều nằm trong ⚙ Cài đặt khi đang chơi.','Có bản cập nhật mới thì nút ⚙ hiện chấm đỏ, không còn tự bật bảng thông báo.']},
  {v:'v13',d:'05/12/2026',items:['Thêm mục ⚙ Cài đặt: bật/tắt nhạc, chỉnh âm lượng, chuyển bài, đổi cỡ chữ (nhỏ/vừa/lớn).','Thêm mục “Có gì mới” để xem các lần cập nhật. Có bản mới thì game tự báo một lần.']},
